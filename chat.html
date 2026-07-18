@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat — Qwen3-0.6B</title>
+<style>
+  :root{
+    --bg:#0c0f17; --panel:#141925; --panel2:#1b2230; --line:#26304a;
+    --ink:#e7ecf5; --dim:#8b97ad; --accent:#5db0ff; --good:#46d39a; --warn:#ffb454;
+    --bar:#2a3550;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 20px 40px}
+  .nav{display:flex;gap:14px;font-size:13px;margin-bottom:14px;flex-wrap:wrap}
+  .nav a{color:var(--dim);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px}
+  .nav a.on{color:var(--accent);border-color:var(--accent)}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--dim);margin:0 0 16px;max-width:760px;font-size:14px}
+  .sub b{color:var(--ink)}
+
+  .opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--dim)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .opts input[type=range]{-webkit-appearance:none;appearance:none;height:6px;width:130px;background:var(--bar);
+    border-radius:5px;outline:none}
+  .opts input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+    background:var(--accent);cursor:pointer;border:3px solid #06101f}
+  #clear{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--dim);
+    padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+
+  .feed{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:240px;margin-bottom:12px}
+  .msg{margin:0 0 12px;display:flex}
+  .msg.user{justify-content:flex-end}
+  .bubble{max-width:78%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+  .msg.user .bubble{background:#16314f;border:1px solid #244b73}
+  .msg.bot  .bubble{background:var(--panel2);border:1px solid var(--line)}
+  .msg.bot.raw .bubble{background:#13241b;border:1px solid #1f5c43}
+  .role{font-size:11px;color:var(--dim);margin:0 4px 3px;text-transform:uppercase;letter-spacing:.05em}
+  .empty{color:var(--dim);text-align:center;padding:40px 0}
+  .dots{color:var(--dim)}
+
+  .composer{display:flex;gap:8px}
+  #inp{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;
+    padding:11px 14px;font:15px/1.4 inherit;resize:none;height:46px;max-height:160px}
+  #inp:focus{outline:none;border-color:var(--accent)}
+  #send{background:var(--accent);color:#06101f;border:none;font-weight:700;padding:0 20px;border-radius:10px;
+    cursor:pointer;font-size:15px}
+  #send:disabled{opacity:.5;cursor:default}
+  .status{font-size:12.5px;color:var(--warn);margin-top:8px}
+  .status code{background:#0a1422;padding:1px 6px;border-radius:5px;color:#bcd3ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/index.html">logit lens (predictions)</a>
+    <a href="/attention.html">attention maps</a>
+    <a href="/steer.html">steering</a>
+    <a href="/chat.html" class="on">chat</a>
+    <a href="/image.html">image</a>
+  </div>
+
+  <h1>Chat with Qwen3-0.6B</h1>
+  <p class="sub">Talk to the raw model. <b>Chat</b> mode uses its assistant format; flip <b>raw completion</b>
+    to just continue your text. Remember: it's only <b>0.6B</b> — fast but often confidently wrong, and with
+    no guardrails. That's the point of poking at it.</p>
+
+  <div class="opts">
+    <label title="how many tokens to generate">max tokens <input type="range" id="max" min="20" max="400" value="200"><b id="maxv" style="color:var(--ink)">200</b></label>
+    <label><input type="checkbox" id="temp"> creative (sampling)</label>
+    <label><input type="checkbox" id="raw"> raw completion (no chat format)</label>
+    <button id="clear">clear</button>
+  </div>
+
+  <div class="feed" id="feed"><div class="empty">Say something to start…</div></div>
+
+  <div class="composer">
+    <textarea id="inp" placeholder="Type a message and press Enter (Shift+Enter for newline)"></textarea>
+    <button id="send">Send</button>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let history=[];          // [{role, content}] for chat mode
+let busy=false;
+
+$('max').oninput=()=>{ $('maxv').textContent=$('max').value; };
+
+function render(pending){
+  const f=$('feed');
+  if(!history.length && !pending){ f.innerHTML='<div class="empty">Say something to start…</div>'; return; }
+  let html=history.map(m=>{
+    const who=m.role==='user'?'user':'bot';
+    const raw=m.raw?' raw':'';
+    return `<div class="msg ${who}${raw}"><div><div class="role">${m.role==='user'?'you':(m.raw?'completion':'qwen')}</div>`+
+           `<div class="bubble">${esc(m.content)}</div></div></div>`;
+  }).join('');
+  if(pending) html+=`<div class="msg bot"><div><div class="role">qwen</div><div class="bubble dots">…thinking</div></div></div>`;
+  f.innerHTML=html; f.scrollTop=f.scrollHeight;
+}
+
+async function send(){
+  if(busy) return;
+  const text=$('inp').value.trim(); if(!text) return;
+  const raw=$('raw').checked;
+  history.push({role:'user', content:text, raw});
+  $('inp').value=''; busy=true; $('send').disabled=true; $('status').textContent=''; render(true);
+  try{
+    const msgs = raw ? [{role:'user',content:text}]
+                     : history.filter(m=>!m.raw).map(m=>({role:m.role,content:m.content}));
+    const q=`/api/chat?msgs=${encodeURIComponent(JSON.stringify(msgs))}`+
+            `&max=${$('max').value}&temp=${$('temp').checked?'0.7':'0'}&mode=${raw?'raw':'chat'}`;
+    const r=await fetch(q); if(!r.ok){ const e=await r.json().catch(()=>({})); throw new Error(e.error||('status '+r.status)); }
+    const d=await r.json();
+    history.push({role:'assistant', content:d.reply||'(empty)', raw});
+    render(false);
+  }catch(e){
+    render(false);
+    $('status').innerHTML='⚠ '+e.message+' — start the server: <code>python server.py</code>, then open <code>http://localhost:8123/chat.html</code>.';
+  }finally{ busy=false; $('send').disabled=false; $('inp').focus(); }
+}
+
+$('send').onclick=send;
+$('inp').addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
+$('clear').onclick=()=>{ history=[]; $('status').textContent=''; render(false); };
+$('inp').focus();
+</script>
+</body>
+</html>

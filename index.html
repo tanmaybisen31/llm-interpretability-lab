@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logit Lens — watching an answer form, layer by layer</title>
+<style>
+  :root{
+    --bg:#0c0f17; --panel:#141925; --panel2:#1b2230; --line:#26304a;
+    --ink:#e7ecf5; --dim:#8b97ad; --accent:#5db0ff; --good:#46d39a;
+    --warn:#ffb454; --bar:#2a3550; --barfill:#3b6ed6;
+    --qwen:#5db0ff; --gpt2:#c98bff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--dim);margin:0 0 22px;max-width:760px}
+  .sub b{color:var(--ink);font-weight:600}
+  .nav{display:flex;gap:14px;font-size:13px;margin-bottom:14px}
+  .nav a{color:var(--dim);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px}
+  .nav a.on{color:var(--accent);border-color:var(--accent)}
+
+  /* question selector */
+  .qrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .qbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    padding:9px 13px;border-radius:10px;cursor:pointer;text-align:left;transition:.15s}
+  .qbtn:hover{border-color:var(--accent)}
+  .qbtn.on{border-color:var(--accent);background:#16263f}
+  .qbtn .t{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .qbtn .p{font-size:13px;margin-top:2px}
+  .qbtn.on .t{color:var(--accent)}
+
+  /* custom text input */
+  .custom{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+  .custom input{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    padding:9px 12px;border-radius:9px;font-size:14px;font-family:inherit}
+  .custom input:focus{outline:none;border-color:var(--accent)}
+  #ctext{flex:1;min-width:240px}
+  #cans{width:150px}
+  #crun{background:var(--good);color:#06140d;border:none;font-weight:700;padding:9px 16px;
+    border-radius:9px;cursor:pointer;font-size:14px}
+  #crun:hover{filter:brightness(1.08)} #crun:disabled{opacity:.5;cursor:default}
+  .cstatus{font-size:12.5px;color:var(--dim);flex-basis:100%}
+  .cstatus.warn{color:var(--warn)}
+  .cstatus code{background:#0a1422;padding:1px 6px;border-radius:5px;color:#bcd3ff}
+  .pred.neutral{color:var(--accent)}
+  .qbtn.you .t{color:var(--good)} .qbtn.you.on{border-color:var(--good);background:#16291f}
+
+  /* depth control */
+  .ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:18px}
+  .ctl .top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .play{background:var(--accent);color:#06101f;border:none;font-weight:700;
+    padding:8px 16px;border-radius:9px;cursor:pointer;font-size:14px}
+  .play:hover{filter:brightness(1.08)}
+  .depthlbl{color:var(--dim);font-size:13px}
+  .depthlbl b{color:var(--ink)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;
+    background:var(--bar);border-radius:6px;outline:none;margin:6px 0 2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;
+    border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #06101f}
+  .ticks{display:flex;justify-content:space-between;color:var(--dim);font-size:11px}
+
+  /* two model panels */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.panels{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:hidden}
+  .phead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .mname{font-weight:700;font-size:16px}
+  .mname.qwen{color:var(--qwen)} .mname.gpt2{color:var(--gpt2)}
+  .mmeta{color:var(--dim);font-size:12px}
+  .layerno{font-variant-numeric:tabular-nums}
+
+  .sentence{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:12px 0 16px;font-size:15px;min-height:46px}
+  .sentence .pred{color:var(--good);font-weight:700}
+  .sentence .pred.wrong{color:var(--warn)}
+
+  .conf{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--dim)}
+  .confbar{flex:1;height:10px;background:var(--bar);border-radius:6px;overflow:hidden}
+  .conffill{height:100%;background:linear-gradient(90deg,var(--barfill),var(--accent));
+    width:0;transition:width .25s ease}
+  .confnum{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;min-width:46px;text-align:right}
+
+  .cand{display:flex;align-items:center;gap:10px;margin:7px 0;transition:.25s}
+  .crank{color:var(--dim);font-size:12px;width:16px;text-align:right;font-variant-numeric:tabular-nums}
+  .ctok{width:96px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ctok.hit{color:var(--good)}
+  .cbarwrap{flex:1;height:14px;background:var(--bar);border-radius:5px;overflow:hidden}
+  .cbar{height:100%;background:var(--barfill);width:0;transition:width .25s ease,background .25s}
+  .cbar.hit{background:var(--good)}
+  .cpct{width:46px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px}
+
+  .click{margin-top:14px;font-size:12px;color:var(--dim)}
+  .click b{color:var(--good)}
+  .none{color:var(--warn)}
+  .foot{color:var(--dim);font-size:12px;margin-top:26px;line-height:1.7}
+  .err{background:#2a1620;border:1px solid #5c2233;color:#ff9db0;padding:16px;border-radius:12px}
+  code{background:#0a1422;padding:1px 6px;border-radius:5px;color:#bcd3ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/index.html" class="on">logit lens (predictions)</a>
+    <a href="/attention.html">attention maps</a>
+    <a href="/steer.html">steering</a>
+    <a href="/chat.html">chat</a>
+    <a href="/image.html">image</a>
+  </div>
+  <h1>Watching an answer form, layer by layer</h1>
+  <p class="sub">The <b>logit lens</b> reads the model's internal vector at every layer and asks
+    “what word would you guess <i>right now</i>?” Drag the depth slider to climb the stack and watch
+    the prediction sharpen. Model: <b style="color:var(--qwen)">Qwen3-0.6B</b> — 28 layers, a
+    ~1024-number vector per token.</p>
+
+  <div class="qrow" id="qrow"></div>
+
+  <div class="custom">
+    <input id="ctext" type="text" placeholder="Or type your own prompt — e.g. The Eiffel Tower is in">
+    <input id="cans" type="text" placeholder="expected word (optional)">
+    <button id="crun">Run ▶</button>
+    <span class="cstatus" id="cstatus"></span>
+  </div>
+
+  <div class="ctl">
+    <div class="top">
+      <button class="play" id="play">▶ Play</button>
+      <span class="depthlbl">Depth: <b id="depthpct">0%</b> through the stack</span>
+    </div>
+    <input type="range" id="depth" min="0" max="1000" value="0">
+    <div class="ticks"><span>embedding (input)</span><span>← deeper →</span><span>final layer (output)</span></div>
+  </div>
+
+  <div class="panels" id="panels"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script id="flow-data">
+/*FLOW_DATA_START*/
+window.FLOW_DATA = {"models": {"qwen": {"name": "Qwen3-0.6B", "num_layers": 28, "questions": [{"prompt": "The capital of France is", "type": "factual recall", "answer": "Paris", "layers": [{"layer": 0, "top": [{"token": " is", "prob": 1.0}, {"token": "\u662f", "prob": 0.0}, {"token": "is", "prob": 0.0}, {"token": " was", "prob": 0.0}, {"token": " has", "prob": 0.0}, {"token": " Is", "prob": 0.0}]}, {"layer": 1, "top": [{"token": " only", "prob": 0.1806}, {"token": " often", "prob": 0.1103}, {"token": " indeed", "prob": 0.1}, {"token": " just", "prob": 0.0983}, {"token": " both", "prob": 0.057}, {"token": " structured", "prob": 0.0482}]}, {"layer": 2, "top": [{"token": " only", "prob": 0.1158}, {"token": " both", "prob": 0.0768}, {"token": " indeed", "prob": 0.0762}, {"token": " a", "prob": 0.0623}, {"token": " the", "prob": 0.0623}, {"token": " always", "prob": 0.0421}]}, {"layer": 3, "top": [{"token": " not", "prob": 0.228}, {"token": " a", "prob": 0.1949}, {"token": " the", "prob": 0.1158}, {"token": " only", "prob": 0.081}, {"token": " where", "prob": 0.0554}, {"token": " both", "prob": 0.0281}]}, {"layer": 4, "top": [{"token": " not", "prob": 0.2359}, {"token": " both", "prob": 0.1737}, {"token": " only", "prob": 0.0853}, {"token": " often", "prob": 0.0403}, {"token": " neither", "prob": 0.0259}, {"token": " where", "prob": 0.0175}]}, {"layer": 5, "top": [{"token": " not", "prob": 0.5463}, {"token": " a", "prob": 0.1568}, {"token": " both", "prob": 0.0285}, {"token": " at", "prob": 0.0214}, {"token": " called", "prob": 0.0152}, {"token": " only", "prob": 0.015}]}, {"layer": 6, "top": [{"token": " not", "prob": 0.1633}, {"token": " a", "prob": 0.1373}, {"token": " only", "prob": 0.0808}, {"token": " subject", "prob": 0.0712}, {"token": " called", "prob": 0.0597}, {"token": " either", "prob": 0.0404}]}, {"layer": 7, "top": [{"token": " only", "prob": 0.3946}, {"token": " a", "prob": 0.2984}, {"token": " the", "prob": 0.0866}, {"token": " called", "prob": 0.0159}, {"token": " entirely", "prob": 0.0151}, {"token": " often", "prob": 0.0102}]}, {"layer": 8, "top": [{"token": " a", "prob": 0.5481}, {"token": ",", "prob": 0.0862}, {"token": " the", "prob": 0.0683}, {"token": " only", "prob": 0.0358}, {"token": " and", "prob": 0.0306}, {"token": " has", "prob": 0.0299}]}, {"layer": 9, "top": [{"token": " a", "prob": 0.5277}, {"token": " has", "prob": 0.1021}, {"token": ",", "prob": 0.0539}, {"token": " is", "prob": 0.0431}, {"token": " an", "prob": 0.0418}, {"token": " and", "prob": 0.0206}]}, {"layer": 10, "top": [{"token": " a", "prob": 0.4453}, {"token": ",", "prob": 0.3282}, {"token": " ", "prob": 0.0686}, {"token": " the", "prob": 0.0199}, {"token": " and", "prob": 0.0188}, {"token": " an", "prob": 0.0184}]}, {"layer": 11, "top": [{"token": " a", "prob": 0.3803}, {"token": " ", "prob": 0.1825}, {"token": ",", "prob": 0.1243}, {"token": " an", "prob": 0.0644}, {"token": " the", "prob": 0.0589}, {"token": " either", "prob": 0.0163}]}, {"layer": 12, "top": [{"token": " a", "prob": 0.2284}, {"token": ",", "prob": 0.1668}, {"token": " ", "prob": 0.1576}, {"token": " the", "prob": 0.1528}, {"token": " an", "prob": 0.0359}, {"token": " and", "prob": 0.0249}]}, {"layer": 13, "top": [{"token": " a", "prob": 0.2072}, {"token": " ", "prob": 0.1576}, {"token": " the", "prob": 0.1391}, {"token": ",", "prob": 0.071}, {"token": " often", "prob": 0.0449}, {"token": "____", "prob": 0.0438}]}, {"layer": 14, "top": [{"token": " ", "prob": 0.1464}, {"token": " a", "prob": 0.144}, {"token": " the", "prob": 0.1334}, {"token": "____", "prob": 0.1061}, {"token": ",", "prob": 0.0312}, {"token": "\n", "prob": 0.0212}]}, {"layer": 15, "top": [{"token": " a", "prob": 0.3789}, {"token": " ", "prob": 0.1918}, {"token": " the", "prob": 0.0735}, {"token": "____", "prob": 0.0509}, {"token": ",", "prob": 0.0474}, {"token": "<|endoftext|>", "prob": 0.0138}]}, {"layer": 16, "top": [{"token": " ", "prob": 0.3081}, {"token": ",", "prob": 0.1791}, {"token": " a", "prob": 0.0928}, {"token": " the", "prob": 0.064}, {"token": "____", "prob": 0.0637}, {"token": " and", "prob": 0.0281}]}, {"layer": 17, "top": [{"token": "____", "prob": 0.199}, {"token": " a", "prob": 0.1722}, {"token": ",", "prob": 0.1283}, {"token": "________", "prob": 0.1059}, {"token": " the", "prob": 0.0865}, {"token": " ", "prob": 0.0613}]}, {"layer": 18, "top": [{"token": "____", "prob": 0.7662}, {"token": "________", "prob": 0.0696}, {"token": " ______", "prob": 0.0629}, {"token": " __", "prob": 0.0349}, {"token": "___", "prob": 0.0223}, {"token": " ", "prob": 0.0058}]}, {"layer": 19, "top": [{"token": "____", "prob": 0.7852}, {"token": " ______", "prob": 0.0609}, {"token": " __", "prob": 0.0375}, {"token": " located", "prob": 0.0297}, {"token": "________", "prob": 0.0166}, {"token": "___", "prob": 0.0115}]}, {"layer": 20, "top": [{"token": "____", "prob": 0.687}, {"token": " ______", "prob": 0.1635}, {"token": "________", "prob": 0.0367}, {"token": " ____", "prob": 0.015}, {"token": " __", "prob": 0.0146}, {"token": "\u00a0", "prob": 0.0116}]}, {"layer": 21, "top": [{"token": "____", "prob": 0.5589}, {"token": " ______", "prob": 0.3075}, {"token": " __", "prob": 0.0442}, {"token": "________", "prob": 0.0202}, {"token": " _____", "prob": 0.0173}, {"token": " ____", "prob": 0.0148}]}, {"layer": 22, "top": [{"token": "____", "prob": 0.4515}, {"token": " ______", "prob": 0.2538}, {"token": " France", "prob": 0.0586}, {"token": " __", "prob": 0.0503}, {"token": " _____", "prob": 0.0307}, {"token": "________", "prob": 0.0228}]}, {"layer": 23, "top": [{"token": " Paris", "prob": 0.551}, {"token": " city", "prob": 0.1264}, {"token": " ______", "prob": 0.0704}, {"token": "____", "prob": 0.0568}, {"token": " France", "prob": 0.0531}, {"token": " __", "prob": 0.0205}]}, {"layer": 24, "top": [{"token": " Paris", "prob": 0.7919}, {"token": "____", "prob": 0.0518}, {"token": " France", "prob": 0.0343}, {"token": " city", "prob": 0.0221}, {"token": " ______", "prob": 0.0174}, {"token": " French", "prob": 0.0151}]}, {"layer": 25, "top": [{"token": " Paris", "prob": 0.955}, {"token": "____", "prob": 0.0081}, {"token": " city", "prob": 0.0064}, {"token": " ______", "prob": 0.0058}, {"token": "\u5df4\u9ece", "prob": 0.0028}, {"token": " __", "prob": 0.0018}]}, {"layer": 26, "top": [{"token": " Paris", "prob": 0.9637}, {"token": "____", "prob": 0.0043}, {"token": " ______", "prob": 0.0028}, {"token": " France", "prob": 0.0027}, {"token": " city", "prob": 0.0021}, {"token": "...", "prob": 0.0021}]}, {"layer": 27, "top": [{"token": " Paris", "prob": 0.9227}, {"token": " France", "prob": 0.014}, {"token": " ", "prob": 0.0034}, {"token": "____", "prob": 0.0032}, {"token": "\u5df4\u9ece", "prob": 0.0029}, {"token": "Paris", "prob": 0.0025}]}, {"layer": 28, "top": [{"token": " Paris", "prob": 0.657}, {"token": " located", "prob": 0.0278}, {"token": " the", "prob": 0.0235}, {"token": "...", "prob": 0.0157}, {"token": " ____", "prob": 0.0138}, {"token": " ", "prob": 0.0132}]}]}, {"prompt": "2 + 2 = ", "type": "arithmetic", "answer": "4", "layers": [{"layer": 0, "top": [{"token": " ", "prob": 1.0}, {"token": "1", "prob": 0.0}, {"token": " (", "prob": 0.0}, {"token": "\n", "prob": 0.0}, {"token": "2", "prob": 0.0}, {"token": ",", "prob": 0.0}]}, {"layer": 1, "top": [{"token": " thro", "prob": 0.0168}, {"token": " supported", "prob": 0.0151}, {"token": " reachable", "prob": 0.0144}, {"token": "\u6041", "prob": 0.0141}, {"token": " crafting", "prob": 0.0138}, {"token": "__[\"", "prob": 0.0122}]}, {"layer": 2, "top": [{"token": " behaving", "prob": 0.0211}, {"token": " work", "prob": 0.0202}, {"token": " behavior", "prob": 0.0142}, {"token": " fiyatlar\u0131", "prob": 0.0115}, {"token": "--*/\n", "prob": 0.0091}, {"token": "\u5de5\u4f5c\u62a5\u544a", "prob": 0.008}]}, {"layer": 3, "top": [{"token": "\u95f4\u7684", "prob": 0.0272}, {"token": "\u7684\u89d2\u8272", "prob": 0.0115}, {"token": "\u4e66\u7c4d", "prob": 0.0112}, {"token": "\u30c2", "prob": 0.011}, {"token": " work", "prob": 0.011}, {"token": "-translate", "prob": 0.0091}]}, {"layer": 4, "top": [{"token": " zam\u00f3wienia", "prob": 0.0923}, {"token": "\u95f4\u7684", "prob": 0.0398}, {"token": " work", "prob": 0.0209}, {"token": " jdbcTemplate", "prob": 0.016}, {"token": "imonial", "prob": 0.016}, {"token": "NavController", "prob": 0.0152}]}, {"layer": 5, "top": [{"token": "\u5de5\u4f5c\u62a5\u544a", "prob": 0.0865}, {"token": "\twork", "prob": 0.0431}, {"token": "onical", "prob": 0.0411}, {"token": " zam\u00f3wienia", "prob": 0.0364}, {"token": "\u5de5\u4f5c\u4efb\u52a1", "prob": 0.0245}, {"token": "nowledge", "prob": 0.0224}]}, {"layer": 6, "top": [{"token": "ci\u0105g", "prob": 0.1248}, {"token": "nowledge", "prob": 0.0485}, {"token": "istribute", "prob": 0.0478}, {"token": "\twork", "prob": 0.0272}, {"token": "izable", "prob": 0.0153}, {"token": " mathematical", "prob": 0.0134}]}, {"layer": 7, "top": [{"token": "istribute", "prob": 0.1716}, {"token": "esthetic", "prob": 0.0445}, {"token": "ci\u0105g", "prob": 0.0319}, {"token": "iless", "prob": 0.0251}, {"token": "ible", "prob": 0.0244}, {"token": " ProductService", "prob": 0.0207}]}, {"layer": 8, "top": [{"token": "istribute", "prob": 0.3363}, {"token": "nowledge", "prob": 0.0289}, {"token": "egative", "prob": 0.0242}, {"token": "inct", "prob": 0.0226}, {"token": "ensch", "prob": 0.0204}, {"token": "\twork", "prob": 0.0161}]}, {"layer": 9, "top": [{"token": "nowledge", "prob": 0.2869}, {"token": "ientos", "prob": 0.1004}, {"token": "egative", "prob": 0.0606}, {"token": "istribute", "prob": 0.0366}, {"token": "ci\u0105g", "prob": 0.0148}, {"token": "icycle", "prob": 0.0105}]}, {"layer": 10, "top": [{"token": "istribute", "prob": 0.0955}, {"token": "positive", "prob": 0.0631}, {"token": "egative", "prob": 0.0625}, {"token": "ategorical", "prob": 0.0454}, {"token": "iesel", "prob": 0.0283}, {"token": "summ", "prob": 0.0247}]}, {"layer": 11, "top": [{"token": "inct", "prob": 0.1764}, {"token": "positive", "prob": 0.046}, {"token": "icket", "prob": 0.0322}, {"token": "icycle", "prob": 0.031}, {"token": "egative", "prob": 0.031}, {"token": "ategorical", "prob": 0.0253}]}, {"layer": 12, "top": [{"token": "inct", "prob": 0.6229}, {"token": "icycle", "prob": 0.1837}, {"token": "egative", "prob": 0.0158}, {"token": "istically", "prob": 0.0055}, {"token": "ypy", "prob": 0.0052}, {"token": "zt", "prob": 0.005}]}, {"layer": 13, "top": [{"token": "inct", "prob": 0.2086}, {"token": "egative", "prob": 0.0453}, {"token": "icycle", "prob": 0.0368}, {"token": "esthetic", "prob": 0.0358}, {"token": "mx", "prob": 0.032}, {"token": "advance", "prob": 0.0235}]}, {"layer": 14, "top": [{"token": "inct", "prob": 0.3317}, {"token": "esthetic", "prob": 0.0985}, {"token": "weets", "prob": 0.0244}, {"token": "egative", "prob": 0.0224}, {"token": "icycle", "prob": 0.0222}, {"token": "positive", "prob": 0.0195}]}, {"layer": 15, "top": [{"token": "positive", "prob": 0.079}, {"token": "esthetic", "prob": 0.0486}, {"token": "advance", "prob": 0.0416}, {"token": "children", "prob": 0.0261}, {"token": "icycle", "prob": 0.0184}, {"token": "imized", "prob": 0.0181}]}, {"layer": 16, "top": [{"token": "property", "prob": 0.0225}, {"token": "idable", "prob": 0.0205}, {"token": "ulatory", "prob": 0.0167}, {"token": "elsius", "prob": 0.0161}, {"token": "roads", "prob": 0.0129}, {"token": "esthetic", "prob": 0.0102}]}, {"layer": 17, "top": [{"token": "allenge", "prob": 0.0507}, {"token": "ierung", "prob": 0.0419}, {"token": "property", "prob": 0.0419}, {"token": "ensch", "prob": 0.0213}, {"token": "urchase", "prob": 0.0208}, {"token": "iesel", "prob": 0.0191}]}, {"layer": 18, "top": [{"token": "amu", "prob": 0.058}, {"token": " Sum", "prob": 0.0231}, {"token": " suma", "prob": 0.02}, {"token": "upal", "prob": 0.0183}, {"token": "agli", "prob": 0.0181}, {"token": "(True", "prob": 0.0158}]}, {"layer": 19, "top": [{"token": "igits", "prob": 0.0207}, {"token": "amu", "prob": 0.0177}, {"token": "\u4e86\u591a\u5c11", "prob": 0.0162}, {"token": "Effective", "prob": 0.012}, {"token": "\u6027\u7684", "prob": 0.0119}, {"token": "2", "prob": 0.0108}]}, {"layer": 20, "top": [{"token": "2", "prob": 0.0254}, {"token": "\u6027\u7684", "prob": 0.0144}, {"token": "(True", "prob": 0.0132}, {"token": "Buzz", "prob": 0.0112}, {"token": "Effective", "prob": 0.0105}, {"token": "actors", "prob": 0.0081}]}, {"layer": 21, "top": [{"token": "Buzz", "prob": 0.0393}, {"token": "False", "prob": 0.0302}, {"token": "True", "prob": 0.0165}, {"token": "(True", "prob": 0.0156}, {"token": "2", "prob": 0.0134}, {"token": "\u603b\u9762\u79ef", "prob": 0.0133}]}, {"layer": 22, "top": [{"token": "4", "prob": 0.8531}, {"token": "3", "prob": 0.0683}, {"token": "2", "prob": 0.0235}, {"token": "5", "prob": 0.007}, {"token": "6", "prob": 0.0019}, {"token": "7", "prob": 0.0004}]}, {"layer": 23, "top": [{"token": "4", "prob": 0.9951}, {"token": "3", "prob": 0.0012}, {"token": "2", "prob": 0.0009}, {"token": "5", "prob": 0.0008}, {"token": "6", "prob": 0.0003}, {"token": "\u56db", "prob": 0.0002}]}, {"layer": 24, "top": [{"token": "4", "prob": 0.9709}, {"token": "5", "prob": 0.0077}, {"token": "3", "prob": 0.0072}, {"token": "2", "prob": 0.0058}, {"token": "6", "prob": 0.0046}, {"token": "1", "prob": 0.0022}]}, {"layer": 25, "top": [{"token": "4", "prob": 0.9379}, {"token": "2", "prob": 0.0295}, {"token": "3", "prob": 0.0095}, {"token": "5", "prob": 0.0075}, {"token": "6", "prob": 0.0071}, {"token": "1", "prob": 0.0045}]}, {"layer": 26, "top": [{"token": "4", "prob": 0.9349}, {"token": "2", "prob": 0.0186}, {"token": "3", "prob": 0.0119}, {"token": "5", "prob": 0.0118}, {"token": "6", "prob": 0.0104}, {"token": "1", "prob": 0.0073}]}, {"layer": 27, "top": [{"token": "4", "prob": 0.8713}, {"token": "2", "prob": 0.047}, {"token": "1", "prob": 0.0284}, {"token": "6", "prob": 0.0145}, {"token": "3", "prob": 0.0133}, {"token": "5", "prob": 0.0115}]}, {"layer": 28, "top": [{"token": "4", "prob": 0.4596}, {"token": "2", "prob": 0.1455}, {"token": "1", "prob": 0.0996}, {"token": "3", "prob": 0.0924}, {"token": "6", "prob": 0.0662}, {"token": "5", "prob": 0.0635}]}]}, {"prompt": "The opposite of hot is", "type": "semantic relation", "answer": "cold", "layers": [{"layer": 0, "top": [{"token": " is", "prob": 1.0}, {"token": "\u662f", "prob": 0.0}, {"token": "is", "prob": 0.0}, {"token": " was", "prob": 0.0}, {"token": " has", "prob": 0.0}, {"token": " Is", "prob": 0.0}]}, {"layer": 1, "top": [{"token": " indeed", "prob": 0.2609}, {"token": " only", "prob": 0.1564}, {"token": " structured", "prob": 0.1019}, {"token": " just", "prob": 0.0838}, {"token": " affected", "prob": 0.0426}, {"token": " both", "prob": 0.0414}]}, {"layer": 2, "top": [{"token": " not", "prob": 0.1855}, {"token": " the", "prob": 0.1234}, {"token": " a", "prob": 0.0755}, {"token": " indeed", "prob": 0.0681}, {"token": " only", "prob": 0.0482}, {"token": " just", "prob": 0.0389}]}, {"layer": 3, "top": [{"token": " not", "prob": 0.3117}, {"token": " a", "prob": 0.1595}, {"token": " just", "prob": 0.0912}, {"token": " only", "prob": 0.0769}, {"token": ",", "prob": 0.0749}, {"token": " the", "prob": 0.0553}]}, {"layer": 4, "top": [{"token": " drawn", "prob": 0.1974}, {"token": " that", "prob": 0.1589}, {"token": " not", "prob": 0.0529}, {"token": " the", "prob": 0.0478}, {"token": " subject", "prob": 0.0449}, {"token": " a", "prob": 0.0426}]}, {"layer": 5, "top": [{"token": " not", "prob": 0.6586}, {"token": " a", "prob": 0.0708}, {"token": " based", "prob": 0.0407}, {"token": ",", "prob": 0.0115}, {"token": " where", "prob": 0.011}, {"token": " as", "prob": 0.01}]}, {"layer": 6, "top": [{"token": " a", "prob": 0.3563}, {"token": " not", "prob": 0.1691}, {"token": " both", "prob": 0.0318}, {"token": "\u6781", "prob": 0.027}, {"token": " the", "prob": 0.0219}, {"token": " where", "prob": 0.0161}]}, {"layer": 7, "top": [{"token": " a", "prob": 0.3475}, {"token": " not", "prob": 0.1644}, {"token": " both", "prob": 0.032}, {"token": " seen", "prob": 0.0219}, {"token": " where", "prob": 0.0219}, {"token": " being", "prob": 0.0158}]}, {"layer": 8, "top": [{"token": " and", "prob": 0.1954}, {"token": " not", "prob": 0.1087}, {"token": " a", "prob": 0.0882}, {"token": "where", "prob": 0.0509}, {"token": " where", "prob": 0.0311}, {"token": ",", "prob": 0.0303}]}, {"layer": 9, "top": [{"token": " a", "prob": 0.1389}, {"token": "where", "prob": 0.0748}, {"token": ",", "prob": 0.0676}, {"token": "1", "prob": 0.0661}, {"token": " not", "prob": 0.0638}, {"token": " and", "prob": 0.0612}]}, {"layer": 10, "top": [{"token": " a", "prob": 0.2391}, {"token": "d", "prob": 0.2022}, {"token": ",", "prob": 0.0972}, {"token": "n", "prob": 0.0715}, {"token": "h", "prob": 0.0386}, {"token": " ", "prob": 0.0255}]}, {"layer": 11, "top": [{"token": " a", "prob": 0.3771}, {"token": "d", "prob": 0.1057}, {"token": "h", "prob": 0.0642}, {"token": " the", "prob": 0.0354}, {"token": "it", "prob": 0.0283}, {"token": "n", "prob": 0.0215}]}, {"layer": 12, "top": [{"token": " a", "prob": 0.3327}, {"token": ",", "prob": 0.1017}, {"token": "_", "prob": 0.0452}, {"token": ":", "prob": 0.0297}, {"token": " not", "prob": 0.0269}, {"token": " the", "prob": 0.0243}]}, {"layer": 13, "top": [{"token": ",", "prob": 0.3527}, {"token": " a", "prob": 0.2275}, {"token": " not", "prob": 0.0523}, {"token": ".", "prob": 0.0256}, {"token": " often", "prob": 0.02}, {"token": ":", "prob": 0.0167}]}, {"layer": 14, "top": [{"token": " a", "prob": 0.4077}, {"token": ",", "prob": 0.1115}, {"token": " not", "prob": 0.1004}, {"token": ".", "prob": 0.0179}, {"token": "u", "prob": 0.0155}, {"token": " the", "prob": 0.0119}]}, {"layer": 15, "top": [{"token": " a", "prob": 0.4853}, {"token": ",", "prob": 0.0864}, {"token": " not", "prob": 0.0333}, {"token": ":", "prob": 0.0291}, {"token": "aw", "prob": 0.0227}, {"token": " -", "prob": 0.0204}]}, {"layer": 16, "top": [{"token": " a", "prob": 0.3944}, {"token": " not", "prob": 0.1104}, {"token": ",", "prob": 0.0632}, {"token": ":", "prob": 0.0242}, {"token": " ", "prob": 0.0222}, {"token": "_", "prob": 0.0206}]}, {"layer": 17, "top": [{"token": " not", "prob": 0.6904}, {"token": " a", "prob": 0.0495}, {"token": ",", "prob": 0.0368}, {"token": "____", "prob": 0.0265}, {"token": " ", "prob": 0.0115}, {"token": " and", "prob": 0.0108}]}, {"layer": 18, "top": [{"token": "____", "prob": 0.8185}, {"token": "________", "prob": 0.0978}, {"token": " ______", "prob": 0.0297}, {"token": "___", "prob": 0.0147}, {"token": " __", "prob": 0.013}, {"token": "_____", "prob": 0.0101}]}, {"layer": 19, "top": [{"token": "____", "prob": 0.8944}, {"token": "________", "prob": 0.03}, {"token": " ______", "prob": 0.0293}, {"token": " __", "prob": 0.0105}, {"token": "___", "prob": 0.008}, {"token": "_____", "prob": 0.006}]}, {"layer": 20, "top": [{"token": "____", "prob": 0.7728}, {"token": " ______", "prob": 0.1575}, {"token": "________", "prob": 0.0224}, {"token": "_____", "prob": 0.0198}, {"token": " ____", "prob": 0.0093}, {"token": " _____", "prob": 0.0066}]}, {"layer": 21, "top": [{"token": "____", "prob": 0.7876}, {"token": " ______", "prob": 0.113}, {"token": " __", "prob": 0.0395}, {"token": " ____", "prob": 0.0186}, {"token": "________", "prob": 0.0157}, {"token": " _____", "prob": 0.0091}]}, {"layer": 22, "top": [{"token": "____", "prob": 0.6077}, {"token": " ______", "prob": 0.2202}, {"token": " __", "prob": 0.0827}, {"token": " ____", "prob": 0.0414}, {"token": "________", "prob": 0.0134}, {"token": " _____", "prob": 0.0093}]}, {"layer": 23, "top": [{"token": "____", "prob": 0.4006}, {"token": " ______", "prob": 0.1747}, {"token": " __", "prob": 0.1649}, {"token": " cold", "prob": 0.1639}, {"token": " ____", "prob": 0.0297}, {"token": "___", "prob": 0.0234}]}, {"layer": 24, "top": [{"token": " cold", "prob": 0.9947}, {"token": " cool", "prob": 0.0026}, {"token": " colder", "prob": 0.0009}, {"token": " warm", "prob": 0.0005}, {"token": "cold", "prob": 0.0004}, {"token": " cooler", "prob": 0.0003}]}, {"layer": 25, "top": [{"token": " cold", "prob": 0.9973}, {"token": " cool", "prob": 0.001}, {"token": " warm", "prob": 0.0004}, {"token": " colder", "prob": 0.0003}, {"token": " hot", "prob": 0.0003}, {"token": "cold", "prob": 0.0002}]}, {"layer": 26, "top": [{"token": " cold", "prob": 0.9951}, {"token": " cool", "prob": 0.0028}, {"token": " hot", "prob": 0.0008}, {"token": " warm", "prob": 0.0004}, {"token": " colder", "prob": 0.0002}, {"token": "cold", "prob": 0.0002}]}, {"layer": 27, "top": [{"token": " cold", "prob": 0.4288}, {"token": " ______", "prob": 0.0898}, {"token": "____", "prob": 0.0784}, {"token": " (", "prob": 0.0532}, {"token": " __", "prob": 0.0518}, {"token": " ____", "prob": 0.0481}]}, {"layer": 28, "top": [{"token": " cold", "prob": 0.6247}, {"token": " ______", "prob": 0.0533}, {"token": " __", "prob": 0.0508}, {"token": " ____", "prob": 0.0399}, {"token": " cool", "prob": 0.0292}, {"token": " (", "prob": 0.0151}]}]}, {"prompt": "She put on her coat because it was very", "type": "common-sense reasoning", "answer": "cold", "layers": [{"layer": 0, "top": [{"token": " very", "prob": 1.0}, {"token": "very", "prob": 0.0}, {"token": " Very", "prob": 0.0}, {"token": " VERY", "prob": 0.0}, {"token": "\u975e\u5e38", "prob": 0.0}, {"token": "Very", "prob": 0.0}]}, {"layer": 1, "top": [{"token": "rm", "prob": 0.1186}, {"token": " very", "prob": 0.0828}, {"token": "iating", "prob": 0.0686}, {"token": "very", "prob": 0.0275}, {"token": "unded", "prob": 0.0241}, {"token": " time", "prob": 0.022}]}, {"layer": 2, "top": [{"token": "ound", "prob": 0.4568}, {"token": "ly", "prob": 0.1301}, {"token": " time", "prob": 0.0241}, {"token": "unded", "prob": 0.0218}, {"token": "self", "prob": 0.0163}, {"token": "umb", "prob": 0.0147}]}, {"layer": 3, "top": [{"token": "ound", "prob": 0.0636}, {"token": "uke", "prob": 0.0583}, {"token": " time", "prob": 0.0548}, {"token": "ly", "prob": 0.0422}, {"token": "self", "prob": 0.0347}, {"token": "bold", "prob": 0.0327}]}, {"layer": 4, "top": [{"token": " time", "prob": 0.0649}, {"token": "ly", "prob": 0.0366}, {"token": " conduct", "prob": 0.024}, {"token": "etwork", "prob": 0.0222}, {"token": "conduct", "prob": 0.0156}, {"token": "cling", "prob": 0.0156}]}, {"layer": 5, "top": [{"token": "ly", "prob": 0.4945}, {"token": "eing", "prob": 0.0432}, {"token": " around", "prob": 0.022}, {"token": "rm", "prob": 0.0098}, {"token": "ound", "prob": 0.0076}, {"token": "nement", "prob": 0.0076}]}, {"layer": 6, "top": [{"token": " around", "prob": 0.0581}, {"token": "\u4e50", "prob": 0.0455}, {"token": "ound", "prob": 0.0436}, {"token": "\u0e07", "prob": 0.0359}, {"token": "imized", "prob": 0.0287}, {"token": "ties", "prob": 0.0229}]}, {"layer": 7, "top": [{"token": "ound", "prob": 0.1313}, {"token": " routine", "prob": 0.1128}, {"token": "imized", "prob": 0.0955}, {"token": "rm", "prob": 0.0562}, {"token": " around", "prob": 0.035}, {"token": "ustom", "prob": 0.0277}]}, {"layer": 8, "top": [{"token": "illed", "prob": 0.1162}, {"token": "imized", "prob": 0.0882}, {"token": "ellite", "prob": 0.0594}, {"token": "\u0131kl\u0131", "prob": 0.0242}, {"token": "CLUSIVE", "prob": 0.0236}, {"token": "ersed", "prob": 0.0203}]}, {"layer": 9, "top": [{"token": "ly", "prob": 0.4199}, {"token": "imized", "prob": 0.0855}, {"token": "illed", "prob": 0.0434}, {"token": "in", "prob": 0.0401}, {"token": "rm", "prob": 0.0339}, {"token": "\u0e07", "prob": 0.0243}]}, {"layer": 10, "top": [{"token": "ly", "prob": 0.9524}, {"token": "in", "prob": 0.005}, {"token": "ill", "prob": 0.0048}, {"token": "ained", "prob": 0.0025}, {"token": "nice", "prob": 0.0016}, {"token": "ight", "prob": 0.0013}]}, {"layer": 11, "top": [{"token": "ly", "prob": 0.7102}, {"token": "weather", "prob": 0.0468}, {"token": "ill", "prob": 0.026}, {"token": "uss", "prob": 0.0194}, {"token": "ained", "prob": 0.0156}, {"token": "ross", "prob": 0.0147}]}, {"layer": 12, "top": [{"token": "uss", "prob": 0.277}, {"token": "ly", "prob": 0.2122}, {"token": "weather", "prob": 0.06}, {"token": "in", "prob": 0.0536}, {"token": "ill", "prob": 0.0377}, {"token": "ross", "prob": 0.0364}]}, {"layer": 13, "top": [{"token": "ly", "prob": 0.1773}, {"token": "ill", "prob": 0.1267}, {"token": "uss", "prob": 0.0942}, {"token": "weather", "prob": 0.0888}, {"token": "in", "prob": 0.0549}, {"token": "illed", "prob": 0.0402}]}, {"layer": 14, "top": [{"token": "in", "prob": 0.156}, {"token": "ly", "prob": 0.1442}, {"token": "ill", "prob": 0.1331}, {"token": "uss", "prob": 0.1063}, {"token": "weather", "prob": 0.0761}, {"token": "f", "prob": 0.0341}]}, {"layer": 15, "top": [{"token": "ly", "prob": 0.2953}, {"token": "weather", "prob": 0.1823}, {"token": "in", "prob": 0.0687}, {"token": " \ufffd", "prob": 0.0388}, {"token": " weather", "prob": 0.0271}, {"token": "f", "prob": 0.0198}]}, {"layer": 16, "top": [{"token": "ly", "prob": 0.4597}, {"token": " \ufffd", "prob": 0.0565}, {"token": "weather", "prob": 0.0483}, {"token": "in", "prob": 0.0476}, {"token": "but", "prob": 0.0182}, {"token": " weather", "prob": 0.0159}]}, {"layer": 17, "top": [{"token": "ly", "prob": 0.7896}, {"token": " \ufffd", "prob": 0.0098}, {"token": "but", "prob": 0.0084}, {"token": "weather", "prob": 0.008}, {"token": "in", "prob": 0.0072}, {"token": "ustom", "prob": 0.0068}]}, {"layer": 18, "top": [{"token": "ly", "prob": 0.1544}, {"token": "____", "prob": 0.1482}, {"token": " hard", "prob": 0.0637}, {"token": " ______", "prob": 0.0446}, {"token": " __", "prob": 0.0427}, {"token": "weather", "prob": 0.0426}]}, {"layer": 19, "top": [{"token": " cold", "prob": 0.0653}, {"token": " hard", "prob": 0.0606}, {"token": " time", "prob": 0.0576}, {"token": "____", "prob": 0.0537}, {"token": " difficult", "prob": 0.0481}, {"token": " fine", "prob": 0.0341}]}, {"layer": 20, "top": [{"token": " hard", "prob": 0.1894}, {"token": " weather", "prob": 0.1069}, {"token": " difficult", "prob": 0.096}, {"token": " dark", "prob": 0.0399}, {"token": "weather", "prob": 0.0285}, {"token": "ly", "prob": 0.0191}]}, {"layer": 21, "top": [{"token": " weather", "prob": 0.7173}, {"token": "weather", "prob": 0.135}, {"token": " cold", "prob": 0.1047}, {"token": "\u5929\u6c14", "prob": 0.018}, {"token": " climate", "prob": 0.0029}, {"token": " temperature", "prob": 0.0029}]}, {"layer": 22, "top": [{"token": " cold", "prob": 0.5789}, {"token": " weather", "prob": 0.3643}, {"token": "weather", "prob": 0.0086}, {"token": "\u5929\u6c14", "prob": 0.0049}, {"token": " difficult", "prob": 0.0031}, {"token": " climate", "prob": 0.0024}]}, {"layer": 23, "top": [{"token": " weather", "prob": 0.6174}, {"token": " cold", "prob": 0.3453}, {"token": " winter", "prob": 0.0034}, {"token": "\u5929\u6c14", "prob": 0.0025}, {"token": "weather", "prob": 0.0022}, {"token": " raining", "prob": 0.002}]}, {"layer": 24, "top": [{"token": " cold", "prob": 0.974}, {"token": " temperature", "prob": 0.0099}, {"token": " warm", "prob": 0.0044}, {"token": " weather", "prob": 0.0033}, {"token": " temperatures", "prob": 0.0028}, {"token": " cool", "prob": 0.0017}]}, {"layer": 25, "top": [{"token": " cold", "prob": 0.9902}, {"token": " hot", "prob": 0.0049}, {"token": " warm", "prob": 0.0039}, {"token": " cool", "prob": 0.0004}, {"token": " chilly", "prob": 0.0001}, {"token": "cold", "prob": 0.0001}]}, {"layer": 26, "top": [{"token": " cold", "prob": 0.9624}, {"token": " hot", "prob": 0.0306}, {"token": " warm", "prob": 0.0049}, {"token": " cool", "prob": 0.0008}, {"token": " chilly", "prob": 0.0004}, {"token": "cold", "prob": 0.0001}]}, {"layer": 27, "top": [{"token": " cold", "prob": 0.7925}, {"token": " hot", "prob": 0.098}, {"token": " warm", "prob": 0.0179}, {"token": " early", "prob": 0.0062}, {"token": " dry", "prob": 0.0062}, {"token": " late", "prob": 0.004}]}, {"layer": 28, "top": [{"token": " cold", "prob": 0.8767}, {"token": " hot", "prob": 0.0563}, {"token": " warm", "prob": 0.0158}, {"token": " chilly", "prob": 0.0102}, {"token": " windy", "prob": 0.0094}, {"token": " late", "prob": 0.0029}]}]}]}}};
+/*FLOW_DATA_END*/
+</script>
+<script>
+const D = window.FLOW_DATA;
+const root = document.querySelector('.wrap');
+
+if(!D){
+  document.getElementById('panels').innerHTML =
+    '<div class="err">No embedded data found. Run <code>python capture.py</code> to (re)build '+
+    'this page with fresh data.</div>';
+  throw new Error('no data');
+}
+
+const MODELS = Object.keys(D.models);   // now just Qwen
+let qIdx = 0;                          // selected question
+let frac = 0;                          // 0..1 depth
+let playing = false, raf = null;
+
+/* ---- display helpers ---- */
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function disp(tok){
+  const t = tok.trim()==='' ? '␣' : tok.replace(/^\s+/,'·');  // ␣ = whitespace; · = leading space
+  return esc(t);
+}
+const norm = s => (s||'').trim().toLowerCase();
+
+/* the layer where the answer token FIRST becomes the #1 guess (null if no target) */
+function clickLayer(model, q){
+  const ans = norm(q.answer);
+  if(!ans) return null;
+  for(const L of q.layers){
+    if(norm(L.top[0].token) === ans) return L.layer;
+  }
+  return null;
+}
+
+/* ---- build question buttons (presets + any custom result) ---- */
+const qrow = document.getElementById('qrow');
+function buildQButtons(){
+  qrow.innerHTML='';
+  D.models.qwen.questions.forEach((q,i)=>{
+    const you = q.type==='your text';
+    const b = document.createElement('button');
+    b.className = 'qbtn'+(you?' you':'')+(i===qIdx?' on':'');
+    b.innerHTML = `<div class="t">${you?'YOUR TEXT':esc(q.type)}</div>`+
+                  `<div class="p">${esc(q.prompt.trim())} __</div>`;
+    b.onclick = ()=>{ qIdx=i; buildQButtons(); render(); };
+    qrow.appendChild(b);
+  });
+}
+buildQButtons();
+
+/* ---- custom text: ask the local server to run both models live ---- */
+const ctext=document.getElementById('ctext'), cans=document.getElementById('cans');
+const crun=document.getElementById('crun'), cstatus=document.getElementById('cstatus');
+let customIdx=null;
+function setStatus(html,warn){ cstatus.innerHTML=html; cstatus.className='cstatus'+(warn?' warn':''); }
+async function runCustom(){
+  const text=ctext.value.replace(/^\s+/,''); if(!text.trim()){ ctext.focus(); return; }  // keep trailing space (matters for arithmetic)
+  const answer=cans.value.trim();
+  crun.disabled=true; setStatus('Running both models…',false);
+  try{
+    const r=await fetch(`/api/run?text=${encodeURIComponent(text)}&answer=${encodeURIComponent(answer)}`);
+    if(!r.ok) throw new Error('status '+r.status);
+    const res=await r.json();
+    if(customIdx===null){
+      MODELS.forEach(k=> D.models[k].questions.push(res.models[k].questions[0]) );
+      customIdx=D.models.qwen.questions.length-1;
+    }else{
+      MODELS.forEach(k=> D.models[k].questions[customIdx]=res.models[k].questions[0] );
+    }
+    qIdx=customIdx; frac=0; slider.value=0; stop();
+    buildQButtons(); render(); setStatus('',false);
+  }catch(e){
+    setStatus('⚠ Live text needs the model server. In this folder run '+
+      '<code>python server.py</code> then open <code>http://localhost:8123</code> '+
+      '(you’re currently viewing the static file, which only has the preset questions).',true);
+  }finally{ crun.disabled=false; }
+}
+crun.onclick=runCustom;
+[ctext,cans].forEach(el=> el.addEventListener('keydown',e=>{ if(e.key==='Enter') runCustom(); }));
+
+/* ---- build the two panels (static skeleton, filled by render) ---- */
+const panelsEl = document.getElementById('panels');
+panelsEl.style.gridTemplateColumns = `repeat(${MODELS.length}, minmax(0,1fr))`;
+const ui = {};
+MODELS.forEach(key=>{
+  const m = D.models[key];
+  const el = document.createElement('div');
+  el.className='panel';
+  el.innerHTML = `
+    <div class="phead">
+      <span class="mname ${key}">${m.name}</span>
+      <span class="mmeta">layer <b class="layerno" data-no>0</b> / ${m.num_layers}</span>
+    </div>
+    <div class="sentence" data-sent></div>
+    <div class="conf">
+      top confidence
+      <span class="confbar"><span class="conffill" data-conffill></span></span>
+      <span class="confnum" data-confnum>0%</span>
+    </div>
+    <div data-cands></div>
+    <div class="click" data-click></div>`;
+  panelsEl.appendChild(el);
+  ui[key] = {
+    no: el.querySelector('[data-no]'),
+    sent: el.querySelector('[data-sent]'),
+    conffill: el.querySelector('[data-conffill]'),
+    confnum: el.querySelector('[data-confnum]'),
+    cands: el.querySelector('[data-cands]'),
+    click: el.querySelector('[data-click]'),
+  };
+});
+
+/* ---- main render ---- */
+function render(){
+  document.getElementById('depthpct').textContent = Math.round(frac*100)+'%';
+
+  MODELS.forEach(key=>{
+    const m = D.models[key];
+    const q = m.questions[qIdx];
+    const li = Math.round(frac * m.num_layers);   // this model's layer for current depth
+    const L = q.layers[li];
+    const u = ui[key];
+    const hasAns = !!norm(q.answer);
+    const ansIsTop = hasAns && norm(L.top[0].token) === norm(q.answer);
+
+    u.no.textContent = li;
+
+    // forming sentence: prompt + current top guess
+    const top = L.top[0];
+    const predClass = !hasAns ? 'pred neutral' : (ansIsTop ? 'pred' : 'pred wrong');
+    u.sent.innerHTML = `${esc(q.prompt)}<span class="${predClass}">${disp(top.token)}</span>`;
+
+    // confidence of the #1 token
+    const pct = (top.prob*100);
+    u.conffill.style.width = pct+'%';
+    u.confnum.textContent = pct.toFixed(0)+'%';
+
+    // candidate list (top-k), bar width relative to the leader
+    const lead = L.top[0].prob || 1;
+    u.cands.innerHTML = L.top.map((c,r)=>{
+      const hit = hasAns && norm(c.token)===norm(q.answer);
+      const w = Math.max(2,(c.prob/lead)*100);
+      return `<div class="cand">
+        <span class="crank">${r+1}</span>
+        <span class="ctok ${hit?'hit':''}" title="${c.token.replace(/"/g,'&quot;')}">${disp(c.token)}</span>
+        <span class="cbarwrap"><span class="cbar ${hit?'hit':''}" style="width:${w}%"></span></span>
+        <span class="cpct">${(c.prob*100).toFixed(1)}%</span>
+      </div>`;
+    }).join('');
+
+    // where did it click?
+    if(!hasAns){
+      u.click.innerHTML = `<span style="color:var(--dim)">no target word set — just watch the top guess form</span>`;
+    }else{
+      const cl = clickLayer(key, q);
+      if(cl===null){
+        u.click.innerHTML = `<span class="none">answer “${esc(q.answer)}” never reaches #1 in this model</span>`;
+      }else{
+        const passed = li>=cl;
+        u.click.innerHTML = `answer “${esc(q.answer)}” first leads at <b>layer ${cl}</b>`+
+          (passed?' ✓ (passed)':' — keep climbing');
+      }
+    }
+  });
+}
+
+/* ---- depth slider ---- */
+const slider = document.getElementById('depth');
+slider.oninput = ()=>{ frac = +slider.value/1000; stop(); render(); };
+
+/* ---- play / animate the climb ---- */
+const playBtn = document.getElementById('play');
+function stop(){ playing=false; playBtn.textContent='▶ Play'; if(raf)cancelAnimationFrame(raf); }
+function play(){
+  playing=true; playBtn.textContent='❚❚ Pause';
+  if(frac>=1) frac=0;
+  let last=null;
+  const step=(t)=>{
+    if(!playing) return;
+    if(last===null) last=t;
+    frac += (t-last)/3500;            // ~3.5s for a full climb
+    last=t;
+    if(frac>=1){ frac=1; slider.value=1000; render(); stop(); return; }
+    slider.value=Math.round(frac*1000); render();
+    raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+playBtn.onclick = ()=> playing ? stop() : play();
+
+/* ---- footer ---- */
+document.getElementById('foot').innerHTML =
+  'Data is real: generated locally by <code>capture.py</code> applying the logit lens at every layer. '+
+  'Green = the candidate matching the expected answer. Early layers look noisy because the model '+
+  'isn’t built to be read mid-stream — we’re eavesdropping on a half-finished thought.';
+
+render();
+</script>
+</body>
+</html>

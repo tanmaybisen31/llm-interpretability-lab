@@ -1,0 +1,3402 @@
+{
+  "models": {
+    "qwen": {
+      "name": "Qwen3-0.6B",
+      "num_layers": 28,
+      "questions": [
+        {
+          "prompt": "The capital of France is",
+          "type": "factual recall",
+          "answer": "Paris",
+          "layers": [
+            {
+              "layer": 0,
+              "top": [
+                {
+                  "token": " is",
+                  "prob": 1.0
+                },
+                {
+                  "token": "\u662f",
+                  "prob": 0.0
+                },
+                {
+                  "token": "is",
+                  "prob": 0.0
+                },
+                {
+                  "token": " was",
+                  "prob": 0.0
+                },
+                {
+                  "token": " has",
+                  "prob": 0.0
+                },
+                {
+                  "token": " Is",
+                  "prob": 0.0
+                }
+              ]
+            },
+            {
+              "layer": 1,
+              "top": [
+                {
+                  "token": " only",
+                  "prob": 0.1806
+                },
+                {
+                  "token": " often",
+                  "prob": 0.1103
+                },
+                {
+                  "token": " indeed",
+                  "prob": 0.1
+                },
+                {
+                  "token": " just",
+                  "prob": 0.0983
+                },
+                {
+                  "token": " both",
+                  "prob": 0.057
+                },
+                {
+                  "token": " structured",
+                  "prob": 0.0482
+                }
+              ]
+            },
+            {
+              "layer": 2,
+              "top": [
+                {
+                  "token": " only",
+                  "prob": 0.1158
+                },
+                {
+                  "token": " both",
+                  "prob": 0.0768
+                },
+                {
+                  "token": " indeed",
+                  "prob": 0.0762
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0623
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0623
+                },
+                {
+                  "token": " always",
+                  "prob": 0.0421
+                }
+              ]
+            },
+            {
+              "layer": 3,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.228
+                },
+                {
+                  "token": " a",
+                  "prob": 0.1949
+                },
+                {
+                  "token": " the",
+                  "prob": 0.1158
+                },
+                {
+                  "token": " only",
+                  "prob": 0.081
+                },
+                {
+                  "token": " where",
+                  "prob": 0.0554
+                },
+                {
+                  "token": " both",
+                  "prob": 0.0281
+                }
+              ]
+            },
+            {
+              "layer": 4,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.2359
+                },
+                {
+                  "token": " both",
+                  "prob": 0.1737
+                },
+                {
+                  "token": " only",
+                  "prob": 0.0853
+                },
+                {
+                  "token": " often",
+                  "prob": 0.0403
+                },
+                {
+                  "token": " neither",
+                  "prob": 0.0259
+                },
+                {
+                  "token": " where",
+                  "prob": 0.0175
+                }
+              ]
+            },
+            {
+              "layer": 5,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.5463
+                },
+                {
+                  "token": " a",
+                  "prob": 0.1568
+                },
+                {
+                  "token": " both",
+                  "prob": 0.0285
+                },
+                {
+                  "token": " at",
+                  "prob": 0.0214
+                },
+                {
+                  "token": " called",
+                  "prob": 0.0152
+                },
+                {
+                  "token": " only",
+                  "prob": 0.015
+                }
+              ]
+            },
+            {
+              "layer": 6,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.1633
+                },
+                {
+                  "token": " a",
+                  "prob": 0.1373
+                },
+                {
+                  "token": " only",
+                  "prob": 0.0808
+                },
+                {
+                  "token": " subject",
+                  "prob": 0.0712
+                },
+                {
+                  "token": " called",
+                  "prob": 0.0597
+                },
+                {
+                  "token": " either",
+                  "prob": 0.0404
+                }
+              ]
+            },
+            {
+              "layer": 7,
+              "top": [
+                {
+                  "token": " only",
+                  "prob": 0.3946
+                },
+                {
+                  "token": " a",
+                  "prob": 0.2984
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0866
+                },
+                {
+                  "token": " called",
+                  "prob": 0.0159
+                },
+                {
+                  "token": " entirely",
+                  "prob": 0.0151
+                },
+                {
+                  "token": " often",
+                  "prob": 0.0102
+                }
+              ]
+            },
+            {
+              "layer": 8,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.5481
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0862
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0683
+                },
+                {
+                  "token": " only",
+                  "prob": 0.0358
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0306
+                },
+                {
+                  "token": " has",
+                  "prob": 0.0299
+                }
+              ]
+            },
+            {
+              "layer": 9,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.5277
+                },
+                {
+                  "token": " has",
+                  "prob": 0.1021
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0539
+                },
+                {
+                  "token": " is",
+                  "prob": 0.0431
+                },
+                {
+                  "token": " an",
+                  "prob": 0.0418
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0206
+                }
+              ]
+            },
+            {
+              "layer": 10,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.4453
+                },
+                {
+                  "token": ",",
+                  "prob": 0.3282
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0686
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0199
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0188
+                },
+                {
+                  "token": " an",
+                  "prob": 0.0184
+                }
+              ]
+            },
+            {
+              "layer": 11,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3803
+                },
+                {
+                  "token": " ",
+                  "prob": 0.1825
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1243
+                },
+                {
+                  "token": " an",
+                  "prob": 0.0644
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0589
+                },
+                {
+                  "token": " either",
+                  "prob": 0.0163
+                }
+              ]
+            },
+            {
+              "layer": 12,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.2284
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1668
+                },
+                {
+                  "token": " ",
+                  "prob": 0.1576
+                },
+                {
+                  "token": " the",
+                  "prob": 0.1528
+                },
+                {
+                  "token": " an",
+                  "prob": 0.0359
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0249
+                }
+              ]
+            },
+            {
+              "layer": 13,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.2072
+                },
+                {
+                  "token": " ",
+                  "prob": 0.1576
+                },
+                {
+                  "token": " the",
+                  "prob": 0.1391
+                },
+                {
+                  "token": ",",
+                  "prob": 0.071
+                },
+                {
+                  "token": " often",
+                  "prob": 0.0449
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0438
+                }
+              ]
+            },
+            {
+              "layer": 14,
+              "top": [
+                {
+                  "token": " ",
+                  "prob": 0.1464
+                },
+                {
+                  "token": " a",
+                  "prob": 0.144
+                },
+                {
+                  "token": " the",
+                  "prob": 0.1334
+                },
+                {
+                  "token": "____",
+                  "prob": 0.1061
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0312
+                },
+                {
+                  "token": "\n",
+                  "prob": 0.0212
+                }
+              ]
+            },
+            {
+              "layer": 15,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3789
+                },
+                {
+                  "token": " ",
+                  "prob": 0.1918
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0735
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0509
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0474
+                },
+                {
+                  "token": "<|endoftext|>",
+                  "prob": 0.0138
+                }
+              ]
+            },
+            {
+              "layer": 16,
+              "top": [
+                {
+                  "token": " ",
+                  "prob": 0.3081
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1791
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0928
+                },
+                {
+                  "token": " the",
+                  "prob": 0.064
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0637
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0281
+                }
+              ]
+            },
+            {
+              "layer": 17,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.199
+                },
+                {
+                  "token": " a",
+                  "prob": 0.1722
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1283
+                },
+                {
+                  "token": "________",
+                  "prob": 0.1059
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0865
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0613
+                }
+              ]
+            },
+            {
+              "layer": 18,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.7662
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0696
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0629
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0349
+                },
+                {
+                  "token": "___",
+                  "prob": 0.0223
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0058
+                }
+              ]
+            },
+            {
+              "layer": 19,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.7852
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0609
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0375
+                },
+                {
+                  "token": " located",
+                  "prob": 0.0297
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0166
+                },
+                {
+                  "token": "___",
+                  "prob": 0.0115
+                }
+              ]
+            },
+            {
+              "layer": 20,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.687
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.1635
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0367
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.015
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0146
+                },
+                {
+                  "token": "\u00a0",
+                  "prob": 0.0116
+                }
+              ]
+            },
+            {
+              "layer": 21,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.5589
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.3075
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0442
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0202
+                },
+                {
+                  "token": " _____",
+                  "prob": 0.0173
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0148
+                }
+              ]
+            },
+            {
+              "layer": 22,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.4515
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.2538
+                },
+                {
+                  "token": " France",
+                  "prob": 0.0586
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0503
+                },
+                {
+                  "token": " _____",
+                  "prob": 0.0307
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0228
+                }
+              ]
+            },
+            {
+              "layer": 23,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.551
+                },
+                {
+                  "token": " city",
+                  "prob": 0.1264
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0704
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0568
+                },
+                {
+                  "token": " France",
+                  "prob": 0.0531
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0205
+                }
+              ]
+            },
+            {
+              "layer": 24,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.7919
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0518
+                },
+                {
+                  "token": " France",
+                  "prob": 0.0343
+                },
+                {
+                  "token": " city",
+                  "prob": 0.0221
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0174
+                },
+                {
+                  "token": " French",
+                  "prob": 0.0151
+                }
+              ]
+            },
+            {
+              "layer": 25,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.955
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0081
+                },
+                {
+                  "token": " city",
+                  "prob": 0.0064
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0058
+                },
+                {
+                  "token": "\u5df4\u9ece",
+                  "prob": 0.0028
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0018
+                }
+              ]
+            },
+            {
+              "layer": 26,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.9637
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0043
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0028
+                },
+                {
+                  "token": " France",
+                  "prob": 0.0027
+                },
+                {
+                  "token": " city",
+                  "prob": 0.0021
+                },
+                {
+                  "token": "...",
+                  "prob": 0.0021
+                }
+              ]
+            },
+            {
+              "layer": 27,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.9227
+                },
+                {
+                  "token": " France",
+                  "prob": 0.014
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0034
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0032
+                },
+                {
+                  "token": "\u5df4\u9ece",
+                  "prob": 0.0029
+                },
+                {
+                  "token": "Paris",
+                  "prob": 0.0025
+                }
+              ]
+            },
+            {
+              "layer": 28,
+              "top": [
+                {
+                  "token": " Paris",
+                  "prob": 0.657
+                },
+                {
+                  "token": " located",
+                  "prob": 0.0278
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0235
+                },
+                {
+                  "token": "...",
+                  "prob": 0.0157
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0138
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0132
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "2 + 2 = ",
+          "type": "arithmetic",
+          "answer": "4",
+          "layers": [
+            {
+              "layer": 0,
+              "top": [
+                {
+                  "token": " ",
+                  "prob": 1.0
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0
+                },
+                {
+                  "token": " (",
+                  "prob": 0.0
+                },
+                {
+                  "token": "\n",
+                  "prob": 0.0
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0
+                }
+              ]
+            },
+            {
+              "layer": 1,
+              "top": [
+                {
+                  "token": " thro",
+                  "prob": 0.0168
+                },
+                {
+                  "token": " supported",
+                  "prob": 0.0151
+                },
+                {
+                  "token": " reachable",
+                  "prob": 0.0144
+                },
+                {
+                  "token": "\u6041",
+                  "prob": 0.0141
+                },
+                {
+                  "token": " crafting",
+                  "prob": 0.0138
+                },
+                {
+                  "token": "__[\"",
+                  "prob": 0.0122
+                }
+              ]
+            },
+            {
+              "layer": 2,
+              "top": [
+                {
+                  "token": " behaving",
+                  "prob": 0.0211
+                },
+                {
+                  "token": " work",
+                  "prob": 0.0202
+                },
+                {
+                  "token": " behavior",
+                  "prob": 0.0142
+                },
+                {
+                  "token": " fiyatlar\u0131",
+                  "prob": 0.0115
+                },
+                {
+                  "token": "--*/\n",
+                  "prob": 0.0091
+                },
+                {
+                  "token": "\u5de5\u4f5c\u62a5\u544a",
+                  "prob": 0.008
+                }
+              ]
+            },
+            {
+              "layer": 3,
+              "top": [
+                {
+                  "token": "\u95f4\u7684",
+                  "prob": 0.0272
+                },
+                {
+                  "token": "\u7684\u89d2\u8272",
+                  "prob": 0.0115
+                },
+                {
+                  "token": "\u4e66\u7c4d",
+                  "prob": 0.0112
+                },
+                {
+                  "token": "\u30c2",
+                  "prob": 0.011
+                },
+                {
+                  "token": " work",
+                  "prob": 0.011
+                },
+                {
+                  "token": "-translate",
+                  "prob": 0.0091
+                }
+              ]
+            },
+            {
+              "layer": 4,
+              "top": [
+                {
+                  "token": " zam\u00f3wienia",
+                  "prob": 0.0923
+                },
+                {
+                  "token": "\u95f4\u7684",
+                  "prob": 0.0398
+                },
+                {
+                  "token": " work",
+                  "prob": 0.0209
+                },
+                {
+                  "token": " jdbcTemplate",
+                  "prob": 0.016
+                },
+                {
+                  "token": "imonial",
+                  "prob": 0.016
+                },
+                {
+                  "token": "NavController",
+                  "prob": 0.0152
+                }
+              ]
+            },
+            {
+              "layer": 5,
+              "top": [
+                {
+                  "token": "\u5de5\u4f5c\u62a5\u544a",
+                  "prob": 0.0865
+                },
+                {
+                  "token": "\twork",
+                  "prob": 0.0431
+                },
+                {
+                  "token": "onical",
+                  "prob": 0.0411
+                },
+                {
+                  "token": " zam\u00f3wienia",
+                  "prob": 0.0364
+                },
+                {
+                  "token": "\u5de5\u4f5c\u4efb\u52a1",
+                  "prob": 0.0245
+                },
+                {
+                  "token": "nowledge",
+                  "prob": 0.0224
+                }
+              ]
+            },
+            {
+              "layer": 6,
+              "top": [
+                {
+                  "token": "ci\u0105g",
+                  "prob": 0.1248
+                },
+                {
+                  "token": "nowledge",
+                  "prob": 0.0485
+                },
+                {
+                  "token": "istribute",
+                  "prob": 0.0478
+                },
+                {
+                  "token": "\twork",
+                  "prob": 0.0272
+                },
+                {
+                  "token": "izable",
+                  "prob": 0.0153
+                },
+                {
+                  "token": " mathematical",
+                  "prob": 0.0134
+                }
+              ]
+            },
+            {
+              "layer": 7,
+              "top": [
+                {
+                  "token": "istribute",
+                  "prob": 0.1716
+                },
+                {
+                  "token": "esthetic",
+                  "prob": 0.0445
+                },
+                {
+                  "token": "ci\u0105g",
+                  "prob": 0.0319
+                },
+                {
+                  "token": "iless",
+                  "prob": 0.0251
+                },
+                {
+                  "token": "ible",
+                  "prob": 0.0244
+                },
+                {
+                  "token": " ProductService",
+                  "prob": 0.0207
+                }
+              ]
+            },
+            {
+              "layer": 8,
+              "top": [
+                {
+                  "token": "istribute",
+                  "prob": 0.3363
+                },
+                {
+                  "token": "nowledge",
+                  "prob": 0.0289
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0242
+                },
+                {
+                  "token": "inct",
+                  "prob": 0.0226
+                },
+                {
+                  "token": "ensch",
+                  "prob": 0.0204
+                },
+                {
+                  "token": "\twork",
+                  "prob": 0.0161
+                }
+              ]
+            },
+            {
+              "layer": 9,
+              "top": [
+                {
+                  "token": "nowledge",
+                  "prob": 0.2869
+                },
+                {
+                  "token": "ientos",
+                  "prob": 0.1004
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0606
+                },
+                {
+                  "token": "istribute",
+                  "prob": 0.0366
+                },
+                {
+                  "token": "ci\u0105g",
+                  "prob": 0.0148
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.0105
+                }
+              ]
+            },
+            {
+              "layer": 10,
+              "top": [
+                {
+                  "token": "istribute",
+                  "prob": 0.0955
+                },
+                {
+                  "token": "positive",
+                  "prob": 0.0631
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0625
+                },
+                {
+                  "token": "ategorical",
+                  "prob": 0.0454
+                },
+                {
+                  "token": "iesel",
+                  "prob": 0.0283
+                },
+                {
+                  "token": "summ",
+                  "prob": 0.0247
+                }
+              ]
+            },
+            {
+              "layer": 11,
+              "top": [
+                {
+                  "token": "inct",
+                  "prob": 0.1764
+                },
+                {
+                  "token": "positive",
+                  "prob": 0.046
+                },
+                {
+                  "token": "icket",
+                  "prob": 0.0322
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.031
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.031
+                },
+                {
+                  "token": "ategorical",
+                  "prob": 0.0253
+                }
+              ]
+            },
+            {
+              "layer": 12,
+              "top": [
+                {
+                  "token": "inct",
+                  "prob": 0.6229
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.1837
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0158
+                },
+                {
+                  "token": "istically",
+                  "prob": 0.0055
+                },
+                {
+                  "token": "ypy",
+                  "prob": 0.0052
+                },
+                {
+                  "token": "zt",
+                  "prob": 0.005
+                }
+              ]
+            },
+            {
+              "layer": 13,
+              "top": [
+                {
+                  "token": "inct",
+                  "prob": 0.2086
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0453
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.0368
+                },
+                {
+                  "token": "esthetic",
+                  "prob": 0.0358
+                },
+                {
+                  "token": "mx",
+                  "prob": 0.032
+                },
+                {
+                  "token": "advance",
+                  "prob": 0.0235
+                }
+              ]
+            },
+            {
+              "layer": 14,
+              "top": [
+                {
+                  "token": "inct",
+                  "prob": 0.3317
+                },
+                {
+                  "token": "esthetic",
+                  "prob": 0.0985
+                },
+                {
+                  "token": "weets",
+                  "prob": 0.0244
+                },
+                {
+                  "token": "egative",
+                  "prob": 0.0224
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.0222
+                },
+                {
+                  "token": "positive",
+                  "prob": 0.0195
+                }
+              ]
+            },
+            {
+              "layer": 15,
+              "top": [
+                {
+                  "token": "positive",
+                  "prob": 0.079
+                },
+                {
+                  "token": "esthetic",
+                  "prob": 0.0486
+                },
+                {
+                  "token": "advance",
+                  "prob": 0.0416
+                },
+                {
+                  "token": "children",
+                  "prob": 0.0261
+                },
+                {
+                  "token": "icycle",
+                  "prob": 0.0184
+                },
+                {
+                  "token": "imized",
+                  "prob": 0.0181
+                }
+              ]
+            },
+            {
+              "layer": 16,
+              "top": [
+                {
+                  "token": "property",
+                  "prob": 0.0225
+                },
+                {
+                  "token": "idable",
+                  "prob": 0.0205
+                },
+                {
+                  "token": "ulatory",
+                  "prob": 0.0167
+                },
+                {
+                  "token": "elsius",
+                  "prob": 0.0161
+                },
+                {
+                  "token": "roads",
+                  "prob": 0.0129
+                },
+                {
+                  "token": "esthetic",
+                  "prob": 0.0102
+                }
+              ]
+            },
+            {
+              "layer": 17,
+              "top": [
+                {
+                  "token": "allenge",
+                  "prob": 0.0507
+                },
+                {
+                  "token": "ierung",
+                  "prob": 0.0419
+                },
+                {
+                  "token": "property",
+                  "prob": 0.0419
+                },
+                {
+                  "token": "ensch",
+                  "prob": 0.0213
+                },
+                {
+                  "token": "urchase",
+                  "prob": 0.0208
+                },
+                {
+                  "token": "iesel",
+                  "prob": 0.0191
+                }
+              ]
+            },
+            {
+              "layer": 18,
+              "top": [
+                {
+                  "token": "amu",
+                  "prob": 0.058
+                },
+                {
+                  "token": " Sum",
+                  "prob": 0.0231
+                },
+                {
+                  "token": " suma",
+                  "prob": 0.02
+                },
+                {
+                  "token": "upal",
+                  "prob": 0.0183
+                },
+                {
+                  "token": "agli",
+                  "prob": 0.0181
+                },
+                {
+                  "token": "(True",
+                  "prob": 0.0158
+                }
+              ]
+            },
+            {
+              "layer": 19,
+              "top": [
+                {
+                  "token": "igits",
+                  "prob": 0.0207
+                },
+                {
+                  "token": "amu",
+                  "prob": 0.0177
+                },
+                {
+                  "token": "\u4e86\u591a\u5c11",
+                  "prob": 0.0162
+                },
+                {
+                  "token": "Effective",
+                  "prob": 0.012
+                },
+                {
+                  "token": "\u6027\u7684",
+                  "prob": 0.0119
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0108
+                }
+              ]
+            },
+            {
+              "layer": 20,
+              "top": [
+                {
+                  "token": "2",
+                  "prob": 0.0254
+                },
+                {
+                  "token": "\u6027\u7684",
+                  "prob": 0.0144
+                },
+                {
+                  "token": "(True",
+                  "prob": 0.0132
+                },
+                {
+                  "token": "Buzz",
+                  "prob": 0.0112
+                },
+                {
+                  "token": "Effective",
+                  "prob": 0.0105
+                },
+                {
+                  "token": "actors",
+                  "prob": 0.0081
+                }
+              ]
+            },
+            {
+              "layer": 21,
+              "top": [
+                {
+                  "token": "Buzz",
+                  "prob": 0.0393
+                },
+                {
+                  "token": "False",
+                  "prob": 0.0302
+                },
+                {
+                  "token": "True",
+                  "prob": 0.0165
+                },
+                {
+                  "token": "(True",
+                  "prob": 0.0156
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0134
+                },
+                {
+                  "token": "\u603b\u9762\u79ef",
+                  "prob": 0.0133
+                }
+              ]
+            },
+            {
+              "layer": 22,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.8531
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0683
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0235
+                },
+                {
+                  "token": "5",
+                  "prob": 0.007
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0019
+                },
+                {
+                  "token": "7",
+                  "prob": 0.0004
+                }
+              ]
+            },
+            {
+              "layer": 23,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.9951
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0012
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0009
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0008
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0003
+                },
+                {
+                  "token": "\u56db",
+                  "prob": 0.0002
+                }
+              ]
+            },
+            {
+              "layer": 24,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.9709
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0077
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0072
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0058
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0046
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0022
+                }
+              ]
+            },
+            {
+              "layer": 25,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.9379
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0295
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0095
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0075
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0071
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0045
+                }
+              ]
+            },
+            {
+              "layer": 26,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.9349
+                },
+                {
+                  "token": "2",
+                  "prob": 0.0186
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0119
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0118
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0104
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0073
+                }
+              ]
+            },
+            {
+              "layer": 27,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.8713
+                },
+                {
+                  "token": "2",
+                  "prob": 0.047
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0284
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0145
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0133
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0115
+                }
+              ]
+            },
+            {
+              "layer": 28,
+              "top": [
+                {
+                  "token": "4",
+                  "prob": 0.4596
+                },
+                {
+                  "token": "2",
+                  "prob": 0.1455
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0996
+                },
+                {
+                  "token": "3",
+                  "prob": 0.0924
+                },
+                {
+                  "token": "6",
+                  "prob": 0.0662
+                },
+                {
+                  "token": "5",
+                  "prob": 0.0635
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The opposite of hot is",
+          "type": "semantic relation",
+          "answer": "cold",
+          "layers": [
+            {
+              "layer": 0,
+              "top": [
+                {
+                  "token": " is",
+                  "prob": 1.0
+                },
+                {
+                  "token": "\u662f",
+                  "prob": 0.0
+                },
+                {
+                  "token": "is",
+                  "prob": 0.0
+                },
+                {
+                  "token": " was",
+                  "prob": 0.0
+                },
+                {
+                  "token": " has",
+                  "prob": 0.0
+                },
+                {
+                  "token": " Is",
+                  "prob": 0.0
+                }
+              ]
+            },
+            {
+              "layer": 1,
+              "top": [
+                {
+                  "token": " indeed",
+                  "prob": 0.2609
+                },
+                {
+                  "token": " only",
+                  "prob": 0.1564
+                },
+                {
+                  "token": " structured",
+                  "prob": 0.1019
+                },
+                {
+                  "token": " just",
+                  "prob": 0.0838
+                },
+                {
+                  "token": " affected",
+                  "prob": 0.0426
+                },
+                {
+                  "token": " both",
+                  "prob": 0.0414
+                }
+              ]
+            },
+            {
+              "layer": 2,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.1855
+                },
+                {
+                  "token": " the",
+                  "prob": 0.1234
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0755
+                },
+                {
+                  "token": " indeed",
+                  "prob": 0.0681
+                },
+                {
+                  "token": " only",
+                  "prob": 0.0482
+                },
+                {
+                  "token": " just",
+                  "prob": 0.0389
+                }
+              ]
+            },
+            {
+              "layer": 3,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.3117
+                },
+                {
+                  "token": " a",
+                  "prob": 0.1595
+                },
+                {
+                  "token": " just",
+                  "prob": 0.0912
+                },
+                {
+                  "token": " only",
+                  "prob": 0.0769
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0749
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0553
+                }
+              ]
+            },
+            {
+              "layer": 4,
+              "top": [
+                {
+                  "token": " drawn",
+                  "prob": 0.1974
+                },
+                {
+                  "token": " that",
+                  "prob": 0.1589
+                },
+                {
+                  "token": " not",
+                  "prob": 0.0529
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0478
+                },
+                {
+                  "token": " subject",
+                  "prob": 0.0449
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0426
+                }
+              ]
+            },
+            {
+              "layer": 5,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.6586
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0708
+                },
+                {
+                  "token": " based",
+                  "prob": 0.0407
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0115
+                },
+                {
+                  "token": " where",
+                  "prob": 0.011
+                },
+                {
+                  "token": " as",
+                  "prob": 0.01
+                }
+              ]
+            },
+            {
+              "layer": 6,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3563
+                },
+                {
+                  "token": " not",
+                  "prob": 0.1691
+                },
+                {
+                  "token": " both",
+                  "prob": 0.0318
+                },
+                {
+                  "token": "\u6781",
+                  "prob": 0.027
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0219
+                },
+                {
+                  "token": " where",
+                  "prob": 0.0161
+                }
+              ]
+            },
+            {
+              "layer": 7,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3475
+                },
+                {
+                  "token": " not",
+                  "prob": 0.1644
+                },
+                {
+                  "token": " both",
+                  "prob": 0.032
+                },
+                {
+                  "token": " seen",
+                  "prob": 0.0219
+                },
+                {
+                  "token": " where",
+                  "prob": 0.0219
+                },
+                {
+                  "token": " being",
+                  "prob": 0.0158
+                }
+              ]
+            },
+            {
+              "layer": 8,
+              "top": [
+                {
+                  "token": " and",
+                  "prob": 0.1954
+                },
+                {
+                  "token": " not",
+                  "prob": 0.1087
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0882
+                },
+                {
+                  "token": "where",
+                  "prob": 0.0509
+                },
+                {
+                  "token": " where",
+                  "prob": 0.0311
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0303
+                }
+              ]
+            },
+            {
+              "layer": 9,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.1389
+                },
+                {
+                  "token": "where",
+                  "prob": 0.0748
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0676
+                },
+                {
+                  "token": "1",
+                  "prob": 0.0661
+                },
+                {
+                  "token": " not",
+                  "prob": 0.0638
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0612
+                }
+              ]
+            },
+            {
+              "layer": 10,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.2391
+                },
+                {
+                  "token": "d",
+                  "prob": 0.2022
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0972
+                },
+                {
+                  "token": "n",
+                  "prob": 0.0715
+                },
+                {
+                  "token": "h",
+                  "prob": 0.0386
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0255
+                }
+              ]
+            },
+            {
+              "layer": 11,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3771
+                },
+                {
+                  "token": "d",
+                  "prob": 0.1057
+                },
+                {
+                  "token": "h",
+                  "prob": 0.0642
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0354
+                },
+                {
+                  "token": "it",
+                  "prob": 0.0283
+                },
+                {
+                  "token": "n",
+                  "prob": 0.0215
+                }
+              ]
+            },
+            {
+              "layer": 12,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3327
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1017
+                },
+                {
+                  "token": "_",
+                  "prob": 0.0452
+                },
+                {
+                  "token": ":",
+                  "prob": 0.0297
+                },
+                {
+                  "token": " not",
+                  "prob": 0.0269
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0243
+                }
+              ]
+            },
+            {
+              "layer": 13,
+              "top": [
+                {
+                  "token": ",",
+                  "prob": 0.3527
+                },
+                {
+                  "token": " a",
+                  "prob": 0.2275
+                },
+                {
+                  "token": " not",
+                  "prob": 0.0523
+                },
+                {
+                  "token": ".",
+                  "prob": 0.0256
+                },
+                {
+                  "token": " often",
+                  "prob": 0.02
+                },
+                {
+                  "token": ":",
+                  "prob": 0.0167
+                }
+              ]
+            },
+            {
+              "layer": 14,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.4077
+                },
+                {
+                  "token": ",",
+                  "prob": 0.1115
+                },
+                {
+                  "token": " not",
+                  "prob": 0.1004
+                },
+                {
+                  "token": ".",
+                  "prob": 0.0179
+                },
+                {
+                  "token": "u",
+                  "prob": 0.0155
+                },
+                {
+                  "token": " the",
+                  "prob": 0.0119
+                }
+              ]
+            },
+            {
+              "layer": 15,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.4853
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0864
+                },
+                {
+                  "token": " not",
+                  "prob": 0.0333
+                },
+                {
+                  "token": ":",
+                  "prob": 0.0291
+                },
+                {
+                  "token": "aw",
+                  "prob": 0.0227
+                },
+                {
+                  "token": " -",
+                  "prob": 0.0204
+                }
+              ]
+            },
+            {
+              "layer": 16,
+              "top": [
+                {
+                  "token": " a",
+                  "prob": 0.3944
+                },
+                {
+                  "token": " not",
+                  "prob": 0.1104
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0632
+                },
+                {
+                  "token": ":",
+                  "prob": 0.0242
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0222
+                },
+                {
+                  "token": "_",
+                  "prob": 0.0206
+                }
+              ]
+            },
+            {
+              "layer": 17,
+              "top": [
+                {
+                  "token": " not",
+                  "prob": 0.6904
+                },
+                {
+                  "token": " a",
+                  "prob": 0.0495
+                },
+                {
+                  "token": ",",
+                  "prob": 0.0368
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0265
+                },
+                {
+                  "token": " ",
+                  "prob": 0.0115
+                },
+                {
+                  "token": " and",
+                  "prob": 0.0108
+                }
+              ]
+            },
+            {
+              "layer": 18,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.8185
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0978
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0297
+                },
+                {
+                  "token": "___",
+                  "prob": 0.0147
+                },
+                {
+                  "token": " __",
+                  "prob": 0.013
+                },
+                {
+                  "token": "_____",
+                  "prob": 0.0101
+                }
+              ]
+            },
+            {
+              "layer": 19,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.8944
+                },
+                {
+                  "token": "________",
+                  "prob": 0.03
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0293
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0105
+                },
+                {
+                  "token": "___",
+                  "prob": 0.008
+                },
+                {
+                  "token": "_____",
+                  "prob": 0.006
+                }
+              ]
+            },
+            {
+              "layer": 20,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.7728
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.1575
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0224
+                },
+                {
+                  "token": "_____",
+                  "prob": 0.0198
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0093
+                },
+                {
+                  "token": " _____",
+                  "prob": 0.0066
+                }
+              ]
+            },
+            {
+              "layer": 21,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.7876
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.113
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0395
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0186
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0157
+                },
+                {
+                  "token": " _____",
+                  "prob": 0.0091
+                }
+              ]
+            },
+            {
+              "layer": 22,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.6077
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.2202
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0827
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0414
+                },
+                {
+                  "token": "________",
+                  "prob": 0.0134
+                },
+                {
+                  "token": " _____",
+                  "prob": 0.0093
+                }
+              ]
+            },
+            {
+              "layer": 23,
+              "top": [
+                {
+                  "token": "____",
+                  "prob": 0.4006
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.1747
+                },
+                {
+                  "token": " __",
+                  "prob": 0.1649
+                },
+                {
+                  "token": " cold",
+                  "prob": 0.1639
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0297
+                },
+                {
+                  "token": "___",
+                  "prob": 0.0234
+                }
+              ]
+            },
+            {
+              "layer": 24,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.9947
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0026
+                },
+                {
+                  "token": " colder",
+                  "prob": 0.0009
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0005
+                },
+                {
+                  "token": "cold",
+                  "prob": 0.0004
+                },
+                {
+                  "token": " cooler",
+                  "prob": 0.0003
+                }
+              ]
+            },
+            {
+              "layer": 25,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.9973
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.001
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0004
+                },
+                {
+                  "token": " colder",
+                  "prob": 0.0003
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.0003
+                },
+                {
+                  "token": "cold",
+                  "prob": 0.0002
+                }
+              ]
+            },
+            {
+              "layer": 26,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.9951
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0028
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.0008
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0004
+                },
+                {
+                  "token": " colder",
+                  "prob": 0.0002
+                },
+                {
+                  "token": "cold",
+                  "prob": 0.0002
+                }
+              ]
+            },
+            {
+              "layer": 27,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.4288
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0898
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0784
+                },
+                {
+                  "token": " (",
+                  "prob": 0.0532
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0518
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0481
+                }
+              ]
+            },
+            {
+              "layer": 28,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.6247
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0533
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0508
+                },
+                {
+                  "token": " ____",
+                  "prob": 0.0399
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0292
+                },
+                {
+                  "token": " (",
+                  "prob": 0.0151
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "She put on her coat because it was very",
+          "type": "common-sense reasoning",
+          "answer": "cold",
+          "layers": [
+            {
+              "layer": 0,
+              "top": [
+                {
+                  "token": " very",
+                  "prob": 1.0
+                },
+                {
+                  "token": "very",
+                  "prob": 0.0
+                },
+                {
+                  "token": " Very",
+                  "prob": 0.0
+                },
+                {
+                  "token": " VERY",
+                  "prob": 0.0
+                },
+                {
+                  "token": "\u975e\u5e38",
+                  "prob": 0.0
+                },
+                {
+                  "token": "Very",
+                  "prob": 0.0
+                }
+              ]
+            },
+            {
+              "layer": 1,
+              "top": [
+                {
+                  "token": "rm",
+                  "prob": 0.1186
+                },
+                {
+                  "token": " very",
+                  "prob": 0.0828
+                },
+                {
+                  "token": "iating",
+                  "prob": 0.0686
+                },
+                {
+                  "token": "very",
+                  "prob": 0.0275
+                },
+                {
+                  "token": "unded",
+                  "prob": 0.0241
+                },
+                {
+                  "token": " time",
+                  "prob": 0.022
+                }
+              ]
+            },
+            {
+              "layer": 2,
+              "top": [
+                {
+                  "token": "ound",
+                  "prob": 0.4568
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.1301
+                },
+                {
+                  "token": " time",
+                  "prob": 0.0241
+                },
+                {
+                  "token": "unded",
+                  "prob": 0.0218
+                },
+                {
+                  "token": "self",
+                  "prob": 0.0163
+                },
+                {
+                  "token": "umb",
+                  "prob": 0.0147
+                }
+              ]
+            },
+            {
+              "layer": 3,
+              "top": [
+                {
+                  "token": "ound",
+                  "prob": 0.0636
+                },
+                {
+                  "token": "uke",
+                  "prob": 0.0583
+                },
+                {
+                  "token": " time",
+                  "prob": 0.0548
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.0422
+                },
+                {
+                  "token": "self",
+                  "prob": 0.0347
+                },
+                {
+                  "token": "bold",
+                  "prob": 0.0327
+                }
+              ]
+            },
+            {
+              "layer": 4,
+              "top": [
+                {
+                  "token": " time",
+                  "prob": 0.0649
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.0366
+                },
+                {
+                  "token": " conduct",
+                  "prob": 0.024
+                },
+                {
+                  "token": "etwork",
+                  "prob": 0.0222
+                },
+                {
+                  "token": "conduct",
+                  "prob": 0.0156
+                },
+                {
+                  "token": "cling",
+                  "prob": 0.0156
+                }
+              ]
+            },
+            {
+              "layer": 5,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.4945
+                },
+                {
+                  "token": "eing",
+                  "prob": 0.0432
+                },
+                {
+                  "token": " around",
+                  "prob": 0.022
+                },
+                {
+                  "token": "rm",
+                  "prob": 0.0098
+                },
+                {
+                  "token": "ound",
+                  "prob": 0.0076
+                },
+                {
+                  "token": "nement",
+                  "prob": 0.0076
+                }
+              ]
+            },
+            {
+              "layer": 6,
+              "top": [
+                {
+                  "token": " around",
+                  "prob": 0.0581
+                },
+                {
+                  "token": "\u4e50",
+                  "prob": 0.0455
+                },
+                {
+                  "token": "ound",
+                  "prob": 0.0436
+                },
+                {
+                  "token": "\u0e07",
+                  "prob": 0.0359
+                },
+                {
+                  "token": "imized",
+                  "prob": 0.0287
+                },
+                {
+                  "token": "ties",
+                  "prob": 0.0229
+                }
+              ]
+            },
+            {
+              "layer": 7,
+              "top": [
+                {
+                  "token": "ound",
+                  "prob": 0.1313
+                },
+                {
+                  "token": " routine",
+                  "prob": 0.1128
+                },
+                {
+                  "token": "imized",
+                  "prob": 0.0955
+                },
+                {
+                  "token": "rm",
+                  "prob": 0.0562
+                },
+                {
+                  "token": " around",
+                  "prob": 0.035
+                },
+                {
+                  "token": "ustom",
+                  "prob": 0.0277
+                }
+              ]
+            },
+            {
+              "layer": 8,
+              "top": [
+                {
+                  "token": "illed",
+                  "prob": 0.1162
+                },
+                {
+                  "token": "imized",
+                  "prob": 0.0882
+                },
+                {
+                  "token": "ellite",
+                  "prob": 0.0594
+                },
+                {
+                  "token": "\u0131kl\u0131",
+                  "prob": 0.0242
+                },
+                {
+                  "token": "CLUSIVE",
+                  "prob": 0.0236
+                },
+                {
+                  "token": "ersed",
+                  "prob": 0.0203
+                }
+              ]
+            },
+            {
+              "layer": 9,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.4199
+                },
+                {
+                  "token": "imized",
+                  "prob": 0.0855
+                },
+                {
+                  "token": "illed",
+                  "prob": 0.0434
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0401
+                },
+                {
+                  "token": "rm",
+                  "prob": 0.0339
+                },
+                {
+                  "token": "\u0e07",
+                  "prob": 0.0243
+                }
+              ]
+            },
+            {
+              "layer": 10,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.9524
+                },
+                {
+                  "token": "in",
+                  "prob": 0.005
+                },
+                {
+                  "token": "ill",
+                  "prob": 0.0048
+                },
+                {
+                  "token": "ained",
+                  "prob": 0.0025
+                },
+                {
+                  "token": "nice",
+                  "prob": 0.0016
+                },
+                {
+                  "token": "ight",
+                  "prob": 0.0013
+                }
+              ]
+            },
+            {
+              "layer": 11,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.7102
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0468
+                },
+                {
+                  "token": "ill",
+                  "prob": 0.026
+                },
+                {
+                  "token": "uss",
+                  "prob": 0.0194
+                },
+                {
+                  "token": "ained",
+                  "prob": 0.0156
+                },
+                {
+                  "token": "ross",
+                  "prob": 0.0147
+                }
+              ]
+            },
+            {
+              "layer": 12,
+              "top": [
+                {
+                  "token": "uss",
+                  "prob": 0.277
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.2122
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.06
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0536
+                },
+                {
+                  "token": "ill",
+                  "prob": 0.0377
+                },
+                {
+                  "token": "ross",
+                  "prob": 0.0364
+                }
+              ]
+            },
+            {
+              "layer": 13,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.1773
+                },
+                {
+                  "token": "ill",
+                  "prob": 0.1267
+                },
+                {
+                  "token": "uss",
+                  "prob": 0.0942
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0888
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0549
+                },
+                {
+                  "token": "illed",
+                  "prob": 0.0402
+                }
+              ]
+            },
+            {
+              "layer": 14,
+              "top": [
+                {
+                  "token": "in",
+                  "prob": 0.156
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.1442
+                },
+                {
+                  "token": "ill",
+                  "prob": 0.1331
+                },
+                {
+                  "token": "uss",
+                  "prob": 0.1063
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0761
+                },
+                {
+                  "token": "f",
+                  "prob": 0.0341
+                }
+              ]
+            },
+            {
+              "layer": 15,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.2953
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.1823
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0687
+                },
+                {
+                  "token": " \ufffd",
+                  "prob": 0.0388
+                },
+                {
+                  "token": " weather",
+                  "prob": 0.0271
+                },
+                {
+                  "token": "f",
+                  "prob": 0.0198
+                }
+              ]
+            },
+            {
+              "layer": 16,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.4597
+                },
+                {
+                  "token": " \ufffd",
+                  "prob": 0.0565
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0483
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0476
+                },
+                {
+                  "token": "but",
+                  "prob": 0.0182
+                },
+                {
+                  "token": " weather",
+                  "prob": 0.0159
+                }
+              ]
+            },
+            {
+              "layer": 17,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.7896
+                },
+                {
+                  "token": " \ufffd",
+                  "prob": 0.0098
+                },
+                {
+                  "token": "but",
+                  "prob": 0.0084
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.008
+                },
+                {
+                  "token": "in",
+                  "prob": 0.0072
+                },
+                {
+                  "token": "ustom",
+                  "prob": 0.0068
+                }
+              ]
+            },
+            {
+              "layer": 18,
+              "top": [
+                {
+                  "token": "ly",
+                  "prob": 0.1544
+                },
+                {
+                  "token": "____",
+                  "prob": 0.1482
+                },
+                {
+                  "token": " hard",
+                  "prob": 0.0637
+                },
+                {
+                  "token": " ______",
+                  "prob": 0.0446
+                },
+                {
+                  "token": " __",
+                  "prob": 0.0427
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0426
+                }
+              ]
+            },
+            {
+              "layer": 19,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.0653
+                },
+                {
+                  "token": " hard",
+                  "prob": 0.0606
+                },
+                {
+                  "token": " time",
+                  "prob": 0.0576
+                },
+                {
+                  "token": "____",
+                  "prob": 0.0537
+                },
+                {
+                  "token": " difficult",
+                  "prob": 0.0481
+                },
+                {
+                  "token": " fine",
+                  "prob": 0.0341
+                }
+              ]
+            },
+            {
+              "layer": 20,
+              "top": [
+                {
+                  "token": " hard",
+                  "prob": 0.1894
+                },
+                {
+                  "token": " weather",
+                  "prob": 0.1069
+                },
+                {
+                  "token": " difficult",
+                  "prob": 0.096
+                },
+                {
+                  "token": " dark",
+                  "prob": 0.0399
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0285
+                },
+                {
+                  "token": "ly",
+                  "prob": 0.0191
+                }
+              ]
+            },
+            {
+              "layer": 21,
+              "top": [
+                {
+                  "token": " weather",
+                  "prob": 0.7173
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.135
+                },
+                {
+                  "token": " cold",
+                  "prob": 0.1047
+                },
+                {
+                  "token": "\u5929\u6c14",
+                  "prob": 0.018
+                },
+                {
+                  "token": " climate",
+                  "prob": 0.0029
+                },
+                {
+                  "token": " temperature",
+                  "prob": 0.0029
+                }
+              ]
+            },
+            {
+              "layer": 22,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.5789
+                },
+                {
+                  "token": " weather",
+                  "prob": 0.3643
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0086
+                },
+                {
+                  "token": "\u5929\u6c14",
+                  "prob": 0.0049
+                },
+                {
+                  "token": " difficult",
+                  "prob": 0.0031
+                },
+                {
+                  "token": " climate",
+                  "prob": 0.0024
+                }
+              ]
+            },
+            {
+              "layer": 23,
+              "top": [
+                {
+                  "token": " weather",
+                  "prob": 0.6174
+                },
+                {
+                  "token": " cold",
+                  "prob": 0.3453
+                },
+                {
+                  "token": " winter",
+                  "prob": 0.0034
+                },
+                {
+                  "token": "\u5929\u6c14",
+                  "prob": 0.0025
+                },
+                {
+                  "token": "weather",
+                  "prob": 0.0022
+                },
+                {
+                  "token": " raining",
+                  "prob": 0.002
+                }
+              ]
+            },
+            {
+              "layer": 24,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.974
+                },
+                {
+                  "token": " temperature",
+                  "prob": 0.0099
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0044
+                },
+                {
+                  "token": " weather",
+                  "prob": 0.0033
+                },
+                {
+                  "token": " temperatures",
+                  "prob": 0.0028
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0017
+                }
+              ]
+            },
+            {
+              "layer": 25,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.9902
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.0049
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0039
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0004
+                },
+                {
+                  "token": " chilly",
+                  "prob": 0.0001
+                },
+                {
+                  "token": "cold",
+                  "prob": 0.0001
+                }
+              ]
+            },
+            {
+              "layer": 26,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.9624
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.0306
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0049
+                },
+                {
+                  "token": " cool",
+                  "prob": 0.0008
+                },
+                {
+                  "token": " chilly",
+                  "prob": 0.0004
+                },
+                {
+                  "token": "cold",
+                  "prob": 0.0001
+                }
+              ]
+            },
+            {
+              "layer": 27,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.7925
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.098
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0179
+                },
+                {
+                  "token": " early",
+                  "prob": 0.0062
+                },
+                {
+                  "token": " dry",
+                  "prob": 0.0062
+                },
+                {
+                  "token": " late",
+                  "prob": 0.004
+                }
+              ]
+            },
+            {
+              "layer": 28,
+              "top": [
+                {
+                  "token": " cold",
+                  "prob": 0.8767
+                },
+                {
+                  "token": " hot",
+                  "prob": 0.0563
+                },
+                {
+                  "token": " warm",
+                  "prob": 0.0158
+                },
+                {
+                  "token": " chilly",
+                  "prob": 0.0102
+                },
+                {
+                  "token": " windy",
+                  "prob": 0.0094
+                },
+                {
+                  "token": " late",
+                  "prob": 0.0029
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

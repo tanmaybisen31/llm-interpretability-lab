@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image — SD-Turbo</title>
+<style>
+  :root{
+    --bg:#0c0f17; --panel:#141925; --panel2:#1b2230; --line:#26304a;
+    --ink:#e7ecf5; --dim:#8b97ad; --accent:#5db0ff; --good:#46d39a; --warn:#ffb454;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  .nav{display:flex;gap:14px;font-size:13px;margin-bottom:14px;flex-wrap:wrap}
+  .nav a{color:var(--dim);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px}
+  .nav a.on{color:var(--accent);border-color:var(--accent)}
+  h1{font-size:23px;margin:0 0 4px}
+  .sub{color:var(--dim);margin:0 0 18px;max-width:760px;font-size:14px}
+  .sub b{color:var(--ink)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  #prompt{flex:1;min-width:280px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:11px 14px;font:15px/1.4 inherit}
+  #prompt:focus{outline:none;border-color:var(--accent)}
+  .klabel{font-size:13px;color:var(--dim)} .klabel b{color:var(--ink)}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:7px;width:120px;background:#2a3550;border-radius:5px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #06101f}
+  #go{background:var(--good);color:#06140d;border:none;font-weight:700;padding:11px 20px;border-radius:10px;cursor:pointer;font-size:15px}
+  #go:disabled{opacity:.5;cursor:default}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .presets button{background:var(--panel);border:1px solid var(--line);color:var(--dim);font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer}
+  .presets button:hover{border-color:var(--accent);color:var(--ink)}
+  .status{font-size:13px;color:var(--dim);margin:6px 0 14px;min-height:18px}
+  .status.warn{color:var(--warn)} .status code{background:#0a1422;padding:1px 6px;border-radius:5px;color:#bcd3ff}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;
+    display:flex;align-items:center;justify-content:center;min-height:360px}
+  .stage img{max-width:100%;border-radius:10px}
+  .ph{color:var(--dim);text-align:center}
+  .spin{display:inline-block;width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);
+    border-radius:50%;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/index.html">logit lens</a>
+    <a href="/attention.html">attention maps</a>
+    <a href="/steer.html">steering</a>
+    <a href="/chat.html">chat</a>
+    <a href="/image.html" class="on">image</a>
+  </div>
+
+  <h1>Image generation — SD-Turbo on the M5 GPU</h1>
+  <p class="sub">Type a prompt and generate an image locally with <b>SD-Turbo</b> (Metal/MPS, ~2.5&nbsp;GB,
+    1–4 steps). First run downloads the model once; after that each image takes a few seconds.</p>
+
+  <div class="presets" id="presets"></div>
+  <div class="row">
+    <input id="prompt" type="text" placeholder="a cozy cabin in a snowy forest at dusk, warm light in the windows" value="a cozy cabin in a snowy forest at dusk, warm light in the windows">
+  </div>
+  <div class="row">
+    <span class="klabel">steps <b id="stepsv">2</b></span>
+    <input type="range" id="steps" min="1" max="6" value="2">
+    <button id="go">Generate ▶</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="stage" id="stage"><div class="ph">your image will appear here</div></div>
+
+  <p class="foot" id="foot">SD-Turbo: 512×512, no guidance (turbo models ignore it). More steps = a bit more detail, slower.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS=["a red panda astronaut floating in space, digital art",
+  "watercolor painting of Tokyo streets in the rain",
+  "a futuristic city skyline at sunset, cinematic",
+  "portrait of a wise old wizard, intricate detail",
+  "a bowl of ramen, food photography, steam rising"];
+PRESETS.forEach(p=>{const b=document.createElement('button');b.textContent=p.slice(0,28)+'…';
+  b.title=p; b.onclick=()=>{$('prompt').value=p; go();}; $('presets').appendChild(b);});
+$('steps').oninput=()=>{ $('stepsv').textContent=$('steps').value; };
+
+function setStatus(h,w){ $('status').innerHTML=h; $('status').className='status'+(w?' warn':''); }
+
+async function go(){
+  const text=$('prompt').value.trim(); if(!text){ $('prompt').focus(); return; }
+  $('go').disabled=true;
+  $('stage').innerHTML='<div class="ph"><div class="spin"></div><div style="margin-top:10px">generating… (first run also downloads the model)</div></div>';
+  setStatus('Running SD-Turbo on the M5 GPU…',false);
+  try{
+    const r=await fetch(`/api/image?text=${encodeURIComponent(text)}&steps=${$('steps').value}`);
+    if(!r.ok){ const e=await r.json().catch(()=>({})); throw new Error(e.error||('status '+r.status)); }
+    const d=await r.json();
+    $('stage').innerHTML=`<img src="${d.image}" alt="generated image">`;
+    setStatus(`done in ${d.seconds}s (${d.steps} steps)`,false);
+  }catch(e){
+    $('stage').innerHTML='<div class="ph">generation failed</div>';
+    setStatus('⚠ '+e.message+' — the model server must be running: <code>python server.py</code>, then open <code>http://localhost:8123/image.html</code>.',true);
+  }finally{ $('go').disabled=false; }
+}
+$('go').onclick=go;
+$('prompt').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+</script>
+</body>
+</html>
